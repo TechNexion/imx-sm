@@ -54,6 +54,7 @@
 
 /* Local Functions */
 
+static uint8_t MONITOR_GetDacfg(const TRDC_MGR_Type *mgr, uint32_t mstr);
 static void MONITOR_DisplayGlbac(uint32_t glbac);
 static void MONITOR_DisplayBlkCfg(uint32_t mbc, uint32_t did, uint32_t mem,
     uint32_t addr, uint32_t nblks);
@@ -173,16 +174,16 @@ int32_t MONITOR_CmdTrdc(int32_t argc, const char * const argv[])
 
         for (uint32_t mstr = 0U; mstr < nmstr; mstr++)
         {
-            uint8_t ncm = ((mgr->DACFG[mstr] & TRDC_DACFG_NCM_MASK)
+            uint8_t ncm = ((MONITOR_GetDacfg(mgr, mstr) & TRDC_DACFG_NCM_MASK)
                 >> TRDC_DACFG_NCM_SHIFT);
-            uint8_t nmdar = ((mgr->DACFG[mstr] & TRDC_DACFG_NMDAR_MASK)
+            uint8_t nmdar = ((MONITOR_GetDacfg(mgr, mstr) & TRDC_DACFG_NMDAR_MASK)
                 >> TRDC_DACFG_NMDAR_SHIFT);
 
             /* Skip if not valid */
             if (nmdar == 0U) { continue; }
 
             printf("DACFG%u:  0x%02X, NCM=%u NMDAR=%u\n",
-                mstr, mgr->DACFG[mstr], ncm, nmdar);
+                mstr, MONITOR_GetDacfg(mgr, mstr), ncm, nmdar);
         }
         printf("IDAU_CR: 0x%08X\n", mgr->TRDC_IDAU_CR);
         printf("\n");
@@ -190,7 +191,7 @@ int32_t MONITOR_CmdTrdc(int32_t argc, const char * const argv[])
         /* Print DAC */
         for (uint32_t mstr = 0U; mstr < nmstr; mstr++)
         {
-            uint8_t nmdar = ((mgr->DACFG[mstr] & TRDC_DACFG_NMDAR_MASK)
+            uint8_t nmdar = ((MONITOR_GetDacfg(mgr, mstr) & TRDC_DACFG_NMDAR_MASK)
                 >> TRDC_DACFG_NMDAR_SHIFT);
 
             for (uint32_t mdar = 0U; mdar < ((uint32_t) nmdar); mdar++)
@@ -592,7 +593,6 @@ int32_t MONITOR_CmdTrdcErr(int32_t argc, const char * const argv[])
                 if (derrloc != 0U)
                 {
                     MONITOR_DisplayErr(rdcId, d, derrloc);
-
                 }
             }
         }
@@ -605,6 +605,21 @@ int32_t MONITOR_CmdTrdcErr(int32_t argc, const char * const argv[])
 }
 
 /*==========================================================================*/
+
+static uint8_t MONITOR_GetDacfg(const TRDC_MGR_Type *mgr, uint32_t mstr)
+{
+    uint32_t dacfg;
+    uint8_t val;
+
+    /* Get word (8 bit access fails */
+    dacfg = mgr->DACFG[mstr / 4U];
+
+    /* Get byte */
+    val = (dacfg >> ((mstr % 4U) * 8U)) & 0xFFU;
+
+    /* Return value */
+    return val;
+}
 
 /*--------------------------------------------------------------------------*/
 /* Display GLBAC                                                            */

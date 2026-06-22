@@ -1,7 +1,7 @@
 /*
 ** ###################################################################
 **
-** Copyright 2023 NXP
+** Copyright 2023, 2026 NXP
 **
 ** Redistribution and use in source and binary forms, with or without modification,
 ** are permitted provided that the following conditions are met:
@@ -53,8 +53,7 @@ typedef struct
     __I uint32_t TRDC_HWCFG1; /**< TRDC Hardware Configuration Register 1, offset: 0xF4 */
     __I uint32_t TRDC_HWCFG2; /**< TRDC Hardware Configuration Register 2, offset: 0xF8 */
     __I uint32_t TRDC_HWCFG3; /**< TRDC Hardware Configuration Register 3, offset: 0xFC */
-    __I uint8_t DACFG[16]; /**< Domain Assignment Configuration Register, array offset: 0x100, array step: 0x1 */
-    uint8_t RESERVED_1[176];
+    __I uint32_t DACFG[48]; /**< Domain Assignment Configuration Register, array offset: 0x100, array step: 0x1 */
     __IO uint32_t TRDC_IDAU_CR; /**< TRDC IDAU Control Register, offset: 0x1C0 */
     uint8_t RESERVED_2[28];
     __IO uint32_t TRDC_FLW_CTL;   /**< TRDC FLW Control, offset: 0x1E0 */
