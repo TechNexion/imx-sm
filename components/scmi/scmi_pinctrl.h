@@ -197,9 +197,9 @@
  */
 /** @{ */
 /*! Number of remaining configurations */
-#define SCMI_PINCTRL_NUM_CONFIG_FLAGS_REMAING_CONFIGS(x)  (((x) & 0xFF000000U) >> 24U)
+#define SCMI_PINCTRL_NUM_CONFIG_FLAGS_REMAINING_CONFIGS(x)  (((x) & 0xFF000000U) >> 24U)
 /*! Number of configurations that are returned by this call */
-#define SCMI_PINCTRL_NUM_CONFIG_FLAGS_NUM_CONFIGS(x)      (((x) & 0xFFU) >> 0U)
+#define SCMI_PINCTRL_NUM_CONFIG_FLAGS_NUM_CONFIGS(x)        (((x) & 0xFFU) >> 0U)
 /** @} */
 
 /*!
@@ -465,7 +465,7 @@ int32_t SCMI_PinctrlAttributes(uint32_t channel, uint32_t identifier,
  * - ::SCMI_PINCTRL_GET_ATTR_SELECTOR() - Selector
  * - ::SCMI_PINCTRL_GET_ATTR_SKIP_CONFIGS() - Skip Configs
  * - ::SCMI_PINCTRL_GET_ATTR_CONFIG_TYPE() - ConfigType
- * - ::SCMI_PINCTRL_NUM_CONFIG_FLAGS_REMAING_CONFIGS() - Number of remaining
+ * - ::SCMI_PINCTRL_NUM_CONFIG_FLAGS_REMAINING_CONFIGS() - Number of remaining
  *   configurations
  * - ::SCMI_PINCTRL_NUM_CONFIG_FLAGS_NUM_CONFIGS() - Number of configurations
  *   that are returned by this call

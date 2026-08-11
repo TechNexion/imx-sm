@@ -176,11 +176,11 @@
  */
 /** @{ */
 /*! Number of remaining rates */
-#define SCMI_CLOCK_NUM_RATE_FLAGS_REMAING_RATES(x)  (((x) & 0xFFFF0000U) >> 16U)
+#define SCMI_CLOCK_NUM_RATE_FLAGS_REMAINING_RATES(x)  (((x) & 0xFFFF0000U) >> 16U)
 /*! Return format */
-#define SCMI_CLOCK_NUM_RATE_FLAGS_FORMAT(x)         (((x) & 0x1000U) >> 12U)
+#define SCMI_CLOCK_NUM_RATE_FLAGS_FORMAT(x)           (((x) & 0x1000U) >> 12U)
 /*! Number of rates that are returned by this call */
-#define SCMI_CLOCK_NUM_RATE_FLAGS_NUM_RATES(x)      (((x) & 0xFFFU) >> 0U)
+#define SCMI_CLOCK_NUM_RATE_FLAGS_NUM_RATES(x)        (((x) & 0xFFFU) >> 0U)
 /** @} */
 
 /*!
@@ -226,9 +226,9 @@
  */
 /** @{ */
 /*! Number of remaining parents */
-#define SCMI_CLOCK_NUM_PARENT_FLAGS_REMAING_PARENTS(x)  (((x) & 0xFF000000U) >> 24U)
+#define SCMI_CLOCK_NUM_PARENT_FLAGS_REMAINING_PARENTS(x)  (((x) & 0xFF000000U) >> 24U)
 /*! Number of parent clock identifiers that are returned by this call */
-#define SCMI_CLOCK_NUM_PARENT_FLAGS_NUM_PARENTS(x)      (((x) & 0xFFU) >> 0U)
+#define SCMI_CLOCK_NUM_PARENT_FLAGS_NUM_PARENTS(x)        (((x) & 0xFFU) >> 0U)
 /** @} */
 
 /*!
@@ -487,7 +487,7 @@ int32_t SCMI_ClockAttributes(uint32_t channel, uint32_t clockId,
  * See section 4.6.2.6 CLOCK_DESCRIBE_RATES in the [SCMI Spec](@ref DOCS).
  *
  * Access macros:
- * - ::SCMI_CLOCK_NUM_RATE_FLAGS_REMAING_RATES() - Number of remaining rates
+ * - ::SCMI_CLOCK_NUM_RATE_FLAGS_REMAINING_RATES() - Number of remaining rates
  * - ::SCMI_CLOCK_NUM_RATE_FLAGS_FORMAT() - Return format
  * - ::SCMI_CLOCK_NUM_RATE_FLAGS_NUM_RATES() - Number of rates that are
  *   returned by this call
@@ -730,7 +730,7 @@ int32_t SCMI_ClockConfigGet(uint32_t channel, uint32_t clockId,
  * CLOCK_POSSIBLE_PARENTS_GET in the [SCMI Spec](@ref DOCS).
  *
  * Access macros:
- * - ::SCMI_CLOCK_NUM_PARENT_FLAGS_REMAING_PARENTS() - Number of remaining
+ * - ::SCMI_CLOCK_NUM_PARENT_FLAGS_REMAINING_PARENTS() - Number of remaining
  *   parents
  * - ::SCMI_CLOCK_NUM_PARENT_FLAGS_NUM_PARENTS() - Number of parent clock
  *   identifiers that are returned by this call

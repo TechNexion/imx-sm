@@ -342,7 +342,7 @@ static void TEST_ScmiClockNone(uint32_t channel, uint32_t clockId, bool sel,
     printf("  formatRange=%u\n",
         SCMI_CLOCK_NUM_RATE_FLAGS_FORMAT(numRatesFlags));
     printf("  remainingRates=%u\n",
-        SCMI_CLOCK_NUM_RATE_FLAGS_REMAING_RATES(numRatesFlags));
+        SCMI_CLOCK_NUM_RATE_FLAGS_REMAINING_RATES(numRatesFlags));
 
     NECHECK(SCMI_ClockDescribeRates(channel, clockId, 2U,
         &numRatesFlags, rates), SCMI_ERR_OUT_OF_RANGE);
@@ -403,7 +403,7 @@ static void TEST_ScmiClockNone(uint32_t channel, uint32_t clockId, bool sel,
                 skipParents, NULL, NULL));
 
             printf("  remaining parents= %u\n",
-                SCMI_CLOCK_NUM_PARENT_FLAGS_REMAING_PARENTS(
+                SCMI_CLOCK_NUM_PARENT_FLAGS_REMAINING_PARENTS(
                 numParentsFlags));
 
             uint32_t numParents =

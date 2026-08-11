@@ -153,9 +153,9 @@
  */
 /** @{ */
 /*! Number of remaining performance levels */
-#define SCMI_PERF_NUM_LEVELS_REMAING_LEVELS(x)  (((x) & 0xFFFF0000U) >> 16U)
+#define SCMI_PERF_NUM_LEVELS_REMAINING_LEVELS(x)  (((x) & 0xFFFF0000U) >> 16U)
 /*! Number of performance levels that are returned by this call */
-#define SCMI_PERF_NUM_LEVELS_NUM_LEVELS(x)      (((x) & 0xFFFU) >> 0U)
+#define SCMI_PERF_NUM_LEVELS_NUM_LEVELS(x)        (((x) & 0xFFFU) >> 0U)
 /** @} */
 
 /*!
@@ -452,8 +452,8 @@ int32_t SCMI_PerformanceDomainAttributes(uint32_t channel,
  * [SCMI Spec](@ref DOCS).
  *
  * Access macros:
- * - ::SCMI_PERF_NUM_LEVELS_REMAING_LEVELS() - Number of remaining performance
- *   levels
+ * - ::SCMI_PERF_NUM_LEVELS_REMAINING_LEVELS() - Number of remaining
+ *   performance levels
  * - ::SCMI_PERF_NUM_LEVELS_NUM_LEVELS() - Number of performance levels that
  *   are returned by this call
  *

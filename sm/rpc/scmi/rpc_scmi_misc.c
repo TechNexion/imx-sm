@@ -124,8 +124,8 @@
 #define MISC_SHUTDOWN_FLAG_REASON(x)   (((x) & 0xFFU) << 0U)
 
 /* SCMI misc num log flags */
-#define MISC_NUM_LOG_FLAGS_REMAING_LOGS(x)  (((x) & 0xFFFU) << 20U)
-#define MISC_NUM_LOG_FLAGS_NUM_LOGS(x)      (((x) & 0xFFFU) << 0U)
+#define MISC_NUM_LOG_FLAGS_REMAINING_LOGS(x)  (((x) & 0xFFFU) << 20U)
+#define MISC_NUM_LOG_FLAGS_NUM_LOGS(x)        (((x) & 0xFFFU) << 0U)
 
 /* SCMI DDR memory region attributes */
 #define MISC_DDR_ATTR_ECC(x)      (((x) & 0x1U) << 31U)
@@ -1769,7 +1769,7 @@ static int32_t MiscCfgInfo(const scmi_caller_t *caller,
 /* SCMI_MiscSyslog().                                                       */
 /*                                                                          */
 /*  Access macros:                                                          */
-/* - MISC_NUM_LOG_FLAGS_REMAING_LOGS() - Number of remaining log words      */
+/* - MISC_NUM_LOG_FLAGS_REMAINING_LOGS() - Number of remaining log words    */
 /* - MISC_NUM_LOG_FLAGS_NUM_LOGS() - Number of log words that are returned  */
 /*   by this call                                                           */
 /*                                                                          */
@@ -1840,7 +1840,7 @@ static int32_t MiscSyslog(const scmi_caller_t *caller,
         *len = (3U * sizeof(uint32_t)) + (out->numLogFlags * sizeof(uint32_t));
 
         /* Append remaining logs */
-        out->numLogFlags |= MISC_NUM_LOG_FLAGS_REMAING_LOGS(
+        out->numLogFlags |= MISC_NUM_LOG_FLAGS_REMAINING_LOGS(
             words - (index + in->logIndex));
     }
 

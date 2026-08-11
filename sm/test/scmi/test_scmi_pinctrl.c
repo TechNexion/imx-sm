@@ -414,7 +414,7 @@ static void TEST_ScmiPinctrlNone(uint32_t channel, uint32_t identifier)
                     index, configs[index].type, configs[index].value);
             }
         }
-        while (SCMI_PINCTRL_NUM_CONFIG_FLAGS_REMAING_CONFIGS(numConfigs)
+        while (SCMI_PINCTRL_NUM_CONFIG_FLAGS_REMAINING_CONFIGS(numConfigs)
             > 0U);
 
         /* RETURN ALL CONFIGS -- skip 1 ------------------------- */
@@ -450,7 +450,7 @@ static void TEST_ScmiPinctrlNone(uint32_t channel, uint32_t identifier)
                     index, configs[index].type, configs[index].value);
             }
         }
-        while (SCMI_PINCTRL_NUM_CONFIG_FLAGS_REMAING_CONFIGS(numConfigs)
+        while (SCMI_PINCTRL_NUM_CONFIG_FLAGS_REMAINING_CONFIGS(numConfigs)
             > 0U);
 
         /* RETURN TYPE  ----------------------------------------- */

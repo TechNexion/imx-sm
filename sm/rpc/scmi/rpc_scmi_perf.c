@@ -91,8 +91,8 @@
 #define PERF_RATE_LIMIT_USECONDS(x)  (((x) & 0xFFFFFU) << 0U)
 
 /* SCMI performance num levels */
-#define PERF_NUM_LEVELS_REMAING_LEVELS(x)  (((x) & 0xFFFFU) << 16U)
-#define PERF_NUM_LEVELS_NUM_LEVELS(x)      (((x) & 0xFFFU) << 0U)
+#define PERF_NUM_LEVELS_REMAINING_LEVELS(x)  (((x) & 0xFFFFU) << 16U)
+#define PERF_NUM_LEVELS_NUM_LEVELS(x)        (((x) & 0xFFFU) << 0U)
 
 /* SCMI performance level attributes */
 #define PERF_LEVEL_ATTR_LATENCY(x)  (((x) & 0xFFFFU) << 0U)
@@ -796,7 +796,7 @@ static int32_t PerformanceDomainAttributes(const scmi_caller_t *caller,
 /* SCMI_PerformanceDescribeLevels(). See section 4.5.3.6 in the SCMI spec.  */
 /*                                                                          */
 /*  Access macros:                                                          */
-/* - PERF_NUM_LEVELS_REMAING_LEVELS() - Number of remaining performance     */
+/* - PERF_NUM_LEVELS_REMAINING_LEVELS() - Number of remaining performance   */
 /*   levels                                                                 */
 /* - PERF_NUM_LEVELS_NUM_LEVELS() - Number of performance levels that are   */
 /*   returned by this call                                                  */
@@ -890,7 +890,7 @@ static int32_t PerformanceDescribeLevels(const scmi_caller_t *caller,
                 + (out->numLevels * sizeof(perf_level_t));
 
             /* Append remaining levels */
-            out->numLevels |= PERF_NUM_LEVELS_REMAING_LEVELS(levels
+            out->numLevels |= PERF_NUM_LEVELS_REMAINING_LEVELS(levels
                 - (index + in->skipIndex));
         }
     }

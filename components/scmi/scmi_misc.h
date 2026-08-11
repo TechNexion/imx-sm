@@ -237,9 +237,9 @@
  */
 /** @{ */
 /*! Number of remaining log words */
-#define SCMI_MISC_NUM_LOG_FLAGS_REMAING_LOGS(x)  (((x) & 0xFFF00000U) >> 20U)
+#define SCMI_MISC_NUM_LOG_FLAGS_REMAINING_LOGS(x)  (((x) & 0xFFF00000U) >> 20U)
 /*! Number of log words that are returned by this call */
-#define SCMI_MISC_NUM_LOG_FLAGS_NUM_LOGS(x)      (((x) & 0xFFFU) >> 0U)
+#define SCMI_MISC_NUM_LOG_FLAGS_NUM_LOGS(x)        (((x) & 0xFFFU) >> 0U)
 /** @} */
 
 /*!
@@ -643,7 +643,7 @@ int32_t SCMI_MiscCfgInfo(uint32_t channel, uint32_t *mSel,
  * specific.
  *
  * Access macros:
- * - ::SCMI_MISC_NUM_LOG_FLAGS_REMAING_LOGS() - Number of remaining log words
+ * - ::SCMI_MISC_NUM_LOG_FLAGS_REMAINING_LOGS() - Number of remaining log words
  * - ::SCMI_MISC_NUM_LOG_FLAGS_NUM_LOGS() - Number of log words that are
  *   returned by this call
  *

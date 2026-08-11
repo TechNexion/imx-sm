@@ -109,8 +109,8 @@
 #define PINCTRL_GET_ATTR_CONFIG_TYPE(x)   (((x) & 0xFFU) >> 0U)
 
 /* SCMI pin control num config flags */
-#define PINCTRL_NUM_CONFIG_FLAGS_REMAING_CONFIGS(x)  (((x) & 0xFFU) << 24U)
-#define PINCTRL_NUM_CONFIG_FLAGS_NUM_CONFIGS(x)      (((x) & 0xFFU) << 0U)
+#define PINCTRL_NUM_CONFIG_FLAGS_REMAINING_CONFIGS(x)  (((x) & 0xFFU) << 24U)
+#define PINCTRL_NUM_CONFIG_FLAGS_NUM_CONFIGS(x)        (((x) & 0xFFU) << 0U)
 
 /* SCMI pin control set attributes */
 #define PINCTRL_SET_ATTR_FUNCTION(x)     (((x) & 0x400U) >> 10U)
@@ -735,7 +735,7 @@ static int32_t PinctrlAttributes(const scmi_caller_t *caller,
 /* - PINCTRL_GET_ATTR_SELECTOR() - Selector                                 */
 /* - PINCTRL_GET_ATTR_SKIP_CONFIGS() - Skip Configs                         */
 /* - PINCTRL_GET_ATTR_CONFIG_TYPE() - ConfigType                            */
-/* - PINCTRL_NUM_CONFIG_FLAGS_REMAING_CONFIGS() - Number of remaining       */
+/* - PINCTRL_NUM_CONFIG_FLAGS_REMAINING_CONFIGS() - Number of remaining     */
 /*   configurations                                                         */
 /* - PINCTRL_NUM_CONFIG_FLAGS_NUM_CONFIGS() - Number of configurations      */
 /*   that are returned by this call                                         */
@@ -861,7 +861,7 @@ static int32_t PinctrlSettingsGet(const scmi_caller_t *caller,
         /* Append remaining levels */
         if (cfg != PINCTRL_CONFIG_FLAG_TYPE)
         {
-            out->numConfigs |= PINCTRL_NUM_CONFIG_FLAGS_REMAING_CONFIGS(
+            out->numConfigs |= PINCTRL_NUM_CONFIG_FLAGS_REMAINING_CONFIGS(
                 maxConfigs - (index + skipConfigs));
         }
 

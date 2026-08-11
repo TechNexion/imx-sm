@@ -277,7 +277,7 @@ static void TEST_ScmiPerfNone(uint8_t perm, uint32_t channel,
 
             skipIndex += SCMI_PERF_NUM_LEVELS_NUM_LEVELS(numLevels);
         }
-        while (SCMI_PERF_NUM_LEVELS_REMAING_LEVELS(numLevels) > 0U);
+        while (SCMI_PERF_NUM_LEVELS_REMAINING_LEVELS(numLevels) > 0U);
 
         /* Used for Invalid skipIndex */
         maxSkip = skipIndex;

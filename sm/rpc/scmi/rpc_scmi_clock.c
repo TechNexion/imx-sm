@@ -102,9 +102,9 @@
 #define CLOCK_ATTR_ENABLED(x)     (((x) & 0x1U) << 0U)
 
 /* SCMI clock num rate flags */
-#define CLOCK_NUM_RATE_FLAGS_REMAING_RATES(x)  (((x) & 0xFFFFU) << 16U)
-#define CLOCK_NUM_RATE_FLAGS_FORMAT(x)         (((x) & 0x1U) << 12U)
-#define CLOCK_NUM_RATE_FLAGS_NUM_RATES(x)      (((x) & 0xFFFU) << 0U)
+#define CLOCK_NUM_RATE_FLAGS_REMAINING_RATES(x)  (((x) & 0xFFFFU) << 16U)
+#define CLOCK_NUM_RATE_FLAGS_FORMAT(x)           (((x) & 0x1U) << 12U)
+#define CLOCK_NUM_RATE_FLAGS_NUM_RATES(x)        (((x) & 0xFFFU) << 0U)
 
 /* SCMI clock rate flags */
 #define CLOCK_RATE_FLAGS_ROUND(x)    (((x) & 0xCU) >> 2U)
@@ -122,8 +122,8 @@
 #define CLOCK_CONFIG_GET_ENABLE(x)  (((x) & 0x1U) << 0U)
 
 /* SCMI clock num rate flags */
-#define CLOCK_NUM_PARENT_FLAGS_REMAING_PARENTS(x)  (((x) & 0xFFU) << 24U)
-#define CLOCK_NUM_PARENT_FLAGS_NUM_PARENTS(x)      (((x) & 0xFFU) << 0U)
+#define CLOCK_NUM_PARENT_FLAGS_REMAINING_PARENTS(x)  (((x) & 0xFFU) << 24U)
+#define CLOCK_NUM_PARENT_FLAGS_NUM_PARENTS(x)        (((x) & 0xFFU) << 0U)
 
 /* SCMI clock permissions */
 #define CLOCK_PERM_STATE(x)   (((x) & 0x1U) << 31U)
@@ -930,7 +930,7 @@ static int32_t ClockAttributes(const scmi_caller_t *caller,
 /* SCMI_ClockDescribeRates(). See section 4.6.2.6 in the SCMI spec.         */
 /*                                                                          */
 /*  Access macros:                                                          */
-/* - CLOCK_NUM_RATE_FLAGS_REMAING_RATES() - Number of remaining rates       */
+/* - CLOCK_NUM_RATE_FLAGS_REMAINING_RATES() - Number of remaining rates     */
 /* - CLOCK_NUM_RATE_FLAGS_FORMAT() - Return format                          */
 /* - CLOCK_NUM_RATE_FLAGS_NUM_RATES() - Number of rates that are returned   */
 /*   by this call                                                           */
@@ -976,7 +976,7 @@ static int32_t ClockDescribeRates(const scmi_caller_t *caller,
     if (status == SM_ERR_SUCCESS)
     {
         out->numRatesFlags
-            = CLOCK_NUM_RATE_FLAGS_REMAING_RATES(0UL)
+            = CLOCK_NUM_RATE_FLAGS_REMAINING_RATES(0UL)
             | CLOCK_NUM_RATE_FLAGS_NUM_RATES(3UL)
             | CLOCK_NUM_RATE_FLAGS_FORMAT(1UL);
 
@@ -1396,7 +1396,7 @@ static int32_t ClockConfigGet(const scmi_caller_t *caller,
 /* SCMI_ClockPossibleParentsGet(). See section 4.6.2.14 in the SCMI spec.   */
 /*                                                                          */
 /*  Access macros:                                                          */
-/* - CLOCK_NUM_PARENT_FLAGS_REMAING_PARENTS() - Number of remaining         */
+/* - CLOCK_NUM_PARENT_FLAGS_REMAINING_PARENTS() - Number of remaining       */
 /*   parents                                                                */
 /* - CLOCK_NUM_PARENT_FLAGS_NUM_PARENTS() - Number of parent clock          */
 /*   identifiers that are returned by this call                             */
@@ -1500,7 +1500,7 @@ static int32_t ClockPossibleParentsGet(const scmi_caller_t *caller,
             sizeof(uint32_t));
 
         /* Append remaining parents */
-        out->numParentsFlags |= CLOCK_NUM_PARENT_FLAGS_REMAING_PARENTS(
+        out->numParentsFlags |= CLOCK_NUM_PARENT_FLAGS_REMAINING_PARENTS(
             numParents - (index + in->skipParents));
     }
 
