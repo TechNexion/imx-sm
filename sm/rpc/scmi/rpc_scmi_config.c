@@ -45,7 +45,7 @@
 
 /* Global constant data */
 
-/* Partial init suported for this array */
+/* Partial init supported for this array */
 /* coverity[misra_c_2012_rule_9_2_violation] */
 /* coverity[misra_c_2012_rule_9_3_violation] */
 const scmi_chn_config_t g_scmiChannelConfig[SM_SCMI_NUM_CHN] =
@@ -53,7 +53,7 @@ const scmi_chn_config_t g_scmiChannelConfig[SM_SCMI_NUM_CHN] =
     SM_SCMI_CHN_CONFIG_DATA
 };
 
-/* Partial init suported for this array */
+/* Partial init supported for this array */
 /* coverity[misra_c_2012_rule_9_2_violation] */
 /* coverity[misra_c_2012_rule_9_3_violation] */
 const scmi_agnt_config_t g_scmiAgentConfig[SM_SCMI_NUM_AGNT] =
@@ -61,7 +61,7 @@ const scmi_agnt_config_t g_scmiAgentConfig[SM_SCMI_NUM_AGNT] =
     SM_SCMI_AGNT_CONFIG_DATA
 };
 
-/* Partial init suported for this array */
+/* Partial init supported for this array */
 /* coverity[misra_c_2012_rule_9_2_violation] */
 /* coverity[misra_c_2012_rule_9_3_violation] */
 const scmi_config_t g_scmiConfig[SM_NUM_SCMI] =

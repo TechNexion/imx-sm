@@ -802,7 +802,7 @@ bool PCA9451_TempSet(const PCA9451_Type *dev, int32_t temp)
             mask &= (uint8_t)(~PCA9451_INT1_THERM_125_MSK);
         }
 
-        /* Unmask the temperature event based on theshold value */
+        /* Unmask the temperature event based on threshold value */
         rc = PCA9451_PmicWrite(dev, PCA9451_REG_INT1_MSK, mask,
             PCA9451_INT1_MASK);
     }

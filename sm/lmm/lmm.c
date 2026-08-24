@@ -185,6 +185,8 @@ int32_t LMM_Boot(void)
                     s_bootSkip = g_lmmConfig[lmId].bootSkip[mSel];
 
                     /* Trigger SWI handler */
+                    /* No data barrier required as CM33 guarantees ISR
+                       reads will see mainline writes */
                     SWI_Trigger();
 
                     /* Collect status */

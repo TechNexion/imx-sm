@@ -375,7 +375,7 @@ void DDR_RxReplicaWa(ddr_rxclkdelay_wa_data_t *ddrRxcWa, uint16_t newSamples)
                 uint16_t pathphase;
 
                 /* Read PathPhase */
-                /* This detemines which RxReplicaPathPhase (Phase 0, 1, 2, 3, or 4)
+                /* This determines which RxReplicaPathPhase (Phase 0, 1, 2, 3, or 4)
                  * to read based on what was saved initially to d->pathsel[j]
                  * RxReplicaCtl01: Specify which of the RxReplicaPathPhase[0..4]
                  * to use for computing RxReplicaRatioNow.

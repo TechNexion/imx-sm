@@ -405,7 +405,7 @@ typedef struct
 
 #define CM33_MCM_ITCM_ECC_SINGLE_ERROR_INFO_ITCM_ECCS_EFMST_MASK  (0xF0U)
 #define CM33_MCM_ITCM_ECC_SINGLE_ERROR_INFO_ITCM_ECCS_EFMST_SHIFT (4U)
-/*! ITCM_ECCS_EFMST - Encodes the requestor of the access
+/*! ITCM_ECCS_EFMST - Encodes the requester of the access
  *  0b0000..Instruction fetch.
  *  0b0001..Data access.
  *  0b0010..Vector fetch on automated exception entry.

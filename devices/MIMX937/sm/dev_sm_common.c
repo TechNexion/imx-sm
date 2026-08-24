@@ -148,7 +148,7 @@ int32_t DEV_SM_SiInfoGet(uint32_t *deviceId, uint32_t *siRev,
             }
 
             /* Decode PN speed grade */
-            /* False positive: cant underflow as speedGrade min is 1GHz */
+            /* False positive: can't underflow as speedGrade min is 1GHz */
             /* coverity[cert_int30_c_violation:FALSE] */
             speedGrade -= ES_SPEED_GRADE_HZ_BASE;
             speedGrade /= ES_SPEED_GRADE_HZ_STEP;
@@ -385,17 +385,23 @@ int32_t DEV_SM_StrLen(string str)
 /*--------------------------------------------------------------------------*/
 static void DEV_SM_StrCpy(char *dst, const char *src, uint32_t maxLen)
 {
-    char *pDst = dst;
-    const char *pSrc = src;
-    uint8_t len = 1U;
+    /* Note that the copy length is one less than maxLen as a terminating 0
+       will always be appended. */
 
-    while ((len < maxLen) && (*pSrc != '\0'))
+    if (maxLen > 0U)
     {
-        *pDst = *pSrc;
-        pDst++;
-        pSrc++;
-        len++;
+        char *pDst = dst;
+        const char *pSrc = src;
+        uint32_t len = 1U;
+
+        while ((len < maxLen) && (*pSrc != '\0'))
+        {
+            *pDst = *pSrc;
+            pDst++;
+            pSrc++;
+            len++;
+        }
+        *pDst = '\0';
     }
-    *pDst = '\0';
 }
 

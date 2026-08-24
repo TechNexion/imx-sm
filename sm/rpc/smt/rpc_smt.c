@@ -142,7 +142,7 @@ int32_t RPC_SMT_Init(uint32_t smtChannel, bool noIrq, uint32_t initCount)
         /* Clear buffer + ECC */
         for (uint32_t word = 0U; word < (SMT_BUFFER_SIZE / 4U); word++)
         {
-            /* Pointer coversion required from comm buffer */
+            /* Pointer conversion required from comm buffer */
             /* coverity[misra_c_2012_rule_11_3_violation] */
             uint32_t *sma = (uint32_t*) buf;
             sma[word] = 0U;
@@ -387,7 +387,7 @@ int32_t RPC_SMT_Tx(uint32_t smtChannel, uint32_t len, bool callee,
                     /* coverity[misra_c_2012_rule_18_1_violation] */
                     /* coverity[callee_ptr_arith] */
                     buf->impCrc = CRC_Xor((const uint32_t*) &buf->header,
-                        len / 4U);
+                        (len + 3U) / 4U);
                     break;
                 case SM_SMT_CRC_CRC32:
                     buf->impCrc = CRC_Crc32((const uint8_t*) &buf->header,
@@ -445,11 +445,13 @@ int32_t RPC_SMT_Rx(uint32_t smtChannel, void* msgRx, uint32_t *len,
     int32_t status = SM_ERR_SUCCESS;
     const rpc_smt_buf_t *buf = RPC_SMT_SmaGet(smtChannel);
     uint32_t impStatus = SM_SMT_CRC_NONE;
+    uint32_t rxLen = 0U;
 
     /* Check buffer */
     if (buf != NULL)
     {
         impStatus = s_smtConfig[smtChannel].crc;
+        rxLen = buf->length;
     }
     else
     {
@@ -457,7 +459,7 @@ int32_t RPC_SMT_Rx(uint32_t smtChannel, void* msgRx, uint32_t *len,
     }
 
     /* Check length */
-    if ((status == SM_ERR_SUCCESS) && (buf->length > *len))
+    if ((status == SM_ERR_SUCCESS) && (rxLen > *len))
     {
         status = SM_ERR_PROTOCOL_ERROR;
     }
@@ -488,7 +490,7 @@ int32_t RPC_SMT_Rx(uint32_t smtChannel, void* msgRx, uint32_t *len,
         if (status == SM_ERR_SUCCESS)
         {
             /* Record the length */
-            *len = buf->length;
+            *len = rxLen;
 
             /* Copy payload */
             (void) memcpy(msgRx, (const void*) &buf->header, *len);
@@ -497,16 +499,16 @@ int32_t RPC_SMT_Rx(uint32_t smtChannel, void* msgRx, uint32_t *len,
             switch (impStatus)
             {
                 case SM_SMT_CRC_XOR:
-                    /* Pointer coversion required from comm buffer */
+                    /* Pointer conversion required from comm buffer */
                     /* coverity[misra_c_2012_rule_11_5_violation] */
                     if (buf->impCrc != CRC_Xor((const uint32_t*) msgRx,
-                        *len / 4U))
+                        (*len + 3U) / 4U))
                     {
                         status = SM_ERR_CRC_ERROR;
                     }
                     break;
                 case SM_SMT_CRC_CRC32:
-                    /* Pointer coversion required from comm buffer */
+                    /* Pointer conversion required from comm buffer */
                     /* coverity[misra_c_2012_rule_11_5_violation] */
                     if (buf->impCrc != CRC_Crc32((const uint8_t*) msgRx,
                         *len))
@@ -515,7 +517,7 @@ int32_t RPC_SMT_Rx(uint32_t smtChannel, void* msgRx, uint32_t *len,
                     }
                     break;
                 case SM_SMT_CRC_J1850:
-                    /* Pointer coversion required from comm buffer */
+                    /* Pointer conversion required from comm buffer */
                     /* coverity[misra_c_2012_rule_11_5_violation] */
                     if (buf->impCrc != CRC_J1850((const uint8_t*) msgRx,
                         *len))
@@ -551,7 +553,7 @@ static rpc_smt_buf_t *RPC_SMT_SmaGet(uint32_t smtChannel)
         {
 #ifdef USES_MB_LOOPBACK
             case SM_MB_LOOPBACK:
-                /* Pointer coversion from OEI buffer */
+                /* Pointer conversion from OEI buffer */
                 /* coverity[misra_c_2012_rule_11_3_violation] */
                 buf = (rpc_smt_buf_t*) MB_LOOPBACK_SmaGet(
                     s_smtConfig[smtChannel].mbInst,
@@ -560,7 +562,7 @@ static rpc_smt_buf_t *RPC_SMT_SmaGet(uint32_t smtChannel)
 #endif
 #ifdef USES_MB_MU
             case SM_MB_MU:
-                /* Pointer coversion required from comm buffer */
+                /* Pointer conversion required from comm buffer */
                 /* coverity[misra_c_2012_rule_11_3_violation] */
                 buf = (rpc_smt_buf_t*) MB_MU_SmaGet(
                     s_smtConfig[smtChannel].mbInst,

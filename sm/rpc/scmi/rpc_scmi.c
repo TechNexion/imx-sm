@@ -267,7 +267,7 @@ int32_t RPC_SCMI_P2aTx(uint32_t scmiChannel, uint32_t protocolId,
     scmi_msg_status_t *msg;
 
     /* Get transport buffer address */
-    /* Pointer coversion required from comm buffer */
+    /* Pointer conversion required from comm buffer */
     /* coverity[misra_c_2012_rule_11_5_violation] */
     msg = (scmi_msg_status_t*) RPC_SCMI_HdrAddrGet(scmiChannel);
 
@@ -368,9 +368,10 @@ void RPC_SCMI_P2aTxQ(uint32_t agentId, scmi_msg_id_t msgId, uint32_t *msg,
 
             /*
              * False Positive: The max increment of count would be till
-             * SM_SCMI_MAX_NOTIFY
+             * SM_SCMI_MAX_NOTIFY. Note no concurrancy possible as all
+             * ISR are run to completion.
              */
-            /* coverity[cert_int30_c_violation:FALSE] */
+            /* coverity[cert_int30_c_violation] */
             s_queue[agentId][queue].count++;
         }
 
@@ -384,18 +385,21 @@ void RPC_SCMI_P2aTxQ(uint32_t agentId, scmi_msg_id_t msgId, uint32_t *msg,
 /*--------------------------------------------------------------------------*/
 void RPC_SCMI_StrCpy(uint8_t *dst, const uint8_t *src, uint32_t maxLen)
 {
-    uint8_t *pDst = dst;
-    const uint8_t *pSrc = src;
-    uint32_t len = 1U;
-
-    while ((len < maxLen) && (*pSrc != 0U))
+    if (maxLen > 0U)
     {
-        *pDst = *pSrc;
-        pDst++;
-        pSrc++;
-        len++;
+        uint8_t *pDst = dst;
+        const uint8_t *pSrc = src;
+        uint32_t len = 1U;
+
+        while ((len < maxLen) && (*pSrc != 0U))
+        {
+            *pDst = *pSrc;
+            pDst++;
+            pSrc++;
+            len++;
+        }
+        *pDst = 0U;
     }
-    *pDst = 0U;
 }
 
 /*--------------------------------------------------------------------------*/
@@ -413,7 +417,6 @@ int32_t RPC_SCMI_ProtocolListGet(uint32_t skip, uint32_t numWords,
     uint32_t *numProtocols, uint32_t *protocolListDst)
 {
     int32_t status = SM_ERR_SUCCESS;
-    uint32_t len = sizeof(s_protocolList);
 
     /* Zero out response */
     *numProtocols = 0U;
@@ -422,28 +425,33 @@ int32_t RPC_SCMI_ProtocolListGet(uint32_t skip, uint32_t numWords,
         protocolListDst[word] = 0U;
     }
 
-    /* Fill in list */
-    uint32_t count = 0U;
-    for (uint32_t proto = skip; proto < len; proto++)
+    if (numWords > 0U)
     {
-        /* Insert protocol */
-        protocolListDst[count / 4U] |= ((uint32_t) s_protocolList[proto])
-            << ((count % 4U) * 8U);
+        uint32_t len = sizeof(s_protocolList);
 
-        /* Next position */
-        count++;
-
-        /* Stop if out of space */
-        if ((count / 4U) >= numWords)
+        /* Fill in list */
+        uint32_t count = 0U;
+        for (uint32_t proto = skip; proto < len; proto++)
         {
-            break;
-        }
-    }
-    *numProtocols = count;
+            /* Insert protocol */
+            protocolListDst[count / 4U] |= ((uint32_t) s_protocolList[proto])
+                << ((count % 4U) * 8U);
 
-    if (count == 0U)
-    {
-        status = SM_ERR_INVALID_PARAMETERS;
+            /* Next position */
+            count++;
+
+            /* Stop if out of space */
+            if ((count / 4U) >= numWords)
+            {
+                break;
+            }
+        }
+        *numProtocols = count;
+
+        if (count == 0U)
+        {
+            status = SM_ERR_INVALID_PARAMETERS;
+        }
     }
 
     /* Return status */
@@ -667,6 +675,10 @@ static void RPC_SCMI_A2pDispatch(uint32_t scmiChannel)
 {
     scmi_caller_t caller = { 0 };
 
+    /* Note nested interrupts not allowed so this function will not be
+     * reentered. Preempting IRQs do not call this functions and will
+     * not return, only request a reset. */
+
     /* Record channel */
     caller.scmiChannel = scmiChannel;
 
@@ -695,7 +707,7 @@ static void RPC_SCMI_A2pDispatch(uint32_t scmiChannel)
         - g_scmiConfig[caller.scmiInst].firstAgent;
 
     /* Get the message buffer address */
-    /* Pointer coversion required from comm buffer */
+    /* Pointer conversion required from comm buffer */
     /* coverity[misra_c_2012_rule_11_5_violation] */
     caller.msg = (scmi_msg_status_t*) RPC_SCMI_HdrAddrGet(scmiChannel);
     caller.lenMsg = sizeof(scmi_msg_status_t);
@@ -705,6 +717,7 @@ static void RPC_SCMI_A2pDispatch(uint32_t scmiChannel)
     {
         int32_t status;
         static scmi_msg_t s_msgCopy;
+        /* No concurrancy so not required to be volatile */
         static bool s_copyInUse = false;
 
         /* Check if aborted */
@@ -713,12 +726,14 @@ static void RPC_SCMI_A2pDispatch(uint32_t scmiChannel)
         /* Check if in use */
         if ((status == SM_ERR_SUCCESS) && s_copyInUse)
         {
-            /* RPC preempted */
+            /* RPC preempted (not really possible) */
             SM_Error(SM_ERR_BUSY);
         }
         s_copyInUse = true;
 
         /* Copy receive data and do CRC */
+        /* Note CRC is for transport reliability only, it is not used
+           for channel authentication. */
         if (status == SM_ERR_SUCCESS)
         {
             caller.msgCopy = &s_msgCopy;
@@ -897,7 +912,7 @@ static void RPC_SCMI_P2aDispatch(uint32_t scmiChannel)
     /* Get message buffer address */
     if (status == SM_ERR_SUCCESS)
     {
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         msg = (uint32_t*) RPC_SCMI_HdrAddrGet(scmiChannel);
         if (msg == NULL)

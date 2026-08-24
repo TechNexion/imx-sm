@@ -128,7 +128,7 @@ If the reset reason is an M33 exception (cm33_exc) and the M33 SM was able to ta
 
 ELE group resets come from the secure element (ELE). These resets can be due to ELE abort,
 glitch/voltage/freq detectors, etc. Some syndrome data is captured but that doesn't differentiate
-these causes. Debug of faults with a PC can be done using the map file generated during complilation.
+these causes. Debug of faults with a PC can be done using the map file generated during compilation.
 
 If the reset reason is an FCCU fault (fccu) and the M33 SM was able to take an interrupt:
 
@@ -185,7 +185,7 @@ If the reset reason is an M33 exception (cm33_exc) and the M33 SM was able to ta
 
 ELE group resets come from the secure element (ELE). These resets can be due to ELE abort,
 glitch/voltage/freq detectors, etc. Some syndrome data is captured but that doesn't differentiate
-these causes. Debug of faults with a PC can be done using the map file generated during complilation.
+these causes. Debug of faults with a PC can be done using the map file generated during compilation.
 
 If the reset reason is an FCCU fault (fccu) and the M33 SM was able to take an interrupt:
 
@@ -241,7 +241,7 @@ If the reset reason is an M33 exception (cm33_exc) and the M33 SM was able to ta
 
 ELE group resets come from the secure element (ELE). These resets can be due to ELE abort,
 glitch/voltage/freq detectors, etc. Some syndrome data is captured but that doesn't differentiate
-these causes. Debug of faults with a PC can be done using the map file generated during complilation.
+these causes. Debug of faults with a PC can be done using the map file generated during compilation.
 
 If the reset reason is an FCCU fault (fccu) and the M33 SM was able to take an interrupt:
 
@@ -293,7 +293,7 @@ If the reset reason is an M33 exception (cm33_exc) and the M33 SM was able to ta
 
 ELE group resets come from the secure element (ELE). These resets can be due to ELE abort,
 glitch/voltage/freq detectors, etc. Some syndrome data is captured but that doesn't differentiate
-these causes. Debug of faults with a PC can be done using the map file generated during complilation.
+these causes. Debug of faults with a PC can be done using the map file generated during compilation.
 
 If the reset reason is an FCCU fault (fccu) and the M33 SM was able to take an interrupt:
 
@@ -564,7 +564,7 @@ When the SM boots, it records several kinds of info that can be used to debug bo
         001: M7 = off, err = -130
         002: AP = off (default)
 
-  This can also be retrived using the SCMI_LmmAttributes() function. The most common issue is configuring
+  This can also be retrieved using the SCMI_LmmAttributes() function. The most common issue is configuring
   an LM to boot but not including an image for that LM in the boot container. Note if the LM has skip=1
   configured for the LM in the cfg file then lack of an image will **not** result in a -130 error
   (::SCMI_ERR_MISSING_PARAMETERS).

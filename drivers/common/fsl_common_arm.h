@@ -50,7 +50,7 @@
  * register bit1:bit0 = 0b10.
  *
  * @note For the platforms don't support exclusive load and store, these macros
- * disable the global interrupt to pretect the modification.
+ * disable the global interrupt to protect the modification.
  *
  * @note These macros only guarantee the local processor atomic operations. For
  * the multi-processor devices, use hardware semaphore such as SEMA42 to
@@ -775,7 +775,7 @@ uint32_t InstallIRQHandler(IRQn_Type irq, uint32_t irqHandler);
  * those clocks (significantly increasing power consumption in the reduced power mode),
  * making these wake-ups possible.
  *
- * @note This function also enables the interrupt in the NVIC (EnableIRQ() is called internaly).
+ * @note This function also enables the interrupt in the NVIC (EnableIRQ() is called internally).
  *
  * @param interrupt The IRQ number.
  */
@@ -790,7 +790,7 @@ void EnableDeepSleepIRQ(IRQn_Type interrupt);
  * those clocks (significantly increasing power consumption in the reduced power mode),
  * making these wake-ups possible.
  *
- * @note This function also disables the interrupt in the NVIC (DisableIRQ() is called internaly).
+ * @note This function also disables the interrupt in the NVIC (DisableIRQ() is called internally).
  *
  * @param interrupt The IRQ number.
  */

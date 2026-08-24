@@ -1021,7 +1021,7 @@ typedef struct {
 
 #define BLK_CTRL_S_AONMIX_SM_LP_HANDSHAKE_STATUS_AUTOACK_MASK (0x200U)
 #define BLK_CTRL_S_AONMIX_SM_LP_HANDSHAKE_STATUS_AUTOACK_SHIFT (9U)
-/*! autoack - auto acknowlage enble bit
+/*! autoack - auto acknowlage enable bit
  *  0b0..Auto acknowledge disabled
  *  0b1..Auto acknowledge enabled
  */

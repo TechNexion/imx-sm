@@ -393,7 +393,7 @@
 #define FSL_FEATURE_FLEXIO_HAS_STATE_MODE (1)
 /* @brief Supports Shifter Logic Mode (FLEXIO_SHIFTCTLn[SMOD]) */
 #define FSL_FEATURE_FLEXIO_HAS_LOGIC_MODE (1)
-/* @brief Supports paralle width (FLEXIO_SHIFTCFGn[PWIDTH]) */
+/* @brief Supports parallel width (FLEXIO_SHIFTCFGn[PWIDTH]) */
 #define FSL_FEATURE_FLEXIO_HAS_PARALLEL_WIDTH (1)
 /* @brief Reset value of the FLEXIO_VERID register */
 #define FSL_FEATURE_FLEXIO_VERID_RESET_VALUE (0x2010003)
@@ -654,7 +654,7 @@
 #define FSL_FEATURE_NETC_HAS_ERRATA_051994 (0)
 /* @brief MAC Tx FIFO status may not report empty after FLR when operating in RGMII half duplex mode. */
 #define FSL_FEATURE_NETC_HAS_ERRATA_051936 (0)
-/* @brief NXP Switch port seamless redundacy support. */
+/* @brief NXP Switch port seamless redundancy support. */
 #define FSL_FEATURE_NETC_HAS_PORT_PSRCR (0)
 /* @brief NXP Switch port group support. */
 #define FSL_FEATURE_NETC_HAS_PORT_PGCR (0)

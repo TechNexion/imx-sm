@@ -288,7 +288,8 @@ void SCMI_MemCpy(uint8_t *dst, const uint8_t *src, uint32_t len,
  * @param[in]     maxLen  Max length to copy
  *
  * This function copies a string from \a src to \a dst. The copy will
- * not exceed \a maxLen.
+ * not exceed \a maxLen. Note that the copy length is one less than
+ * maxLen as a terminating 0 will always be appended.
  */
 void SCMI_StrCpy(uint8_t *dst, const uint8_t *src, uint32_t maxLen);
 

@@ -119,7 +119,7 @@ void TEST_DevSmPower(void)
         SM_ERR_NOT_FOUND);
 
 #ifdef DEV_SM_PD_WAKEUP
-    /* To imporve the coverage of the default case of set function */
+    /* To improve the coverage of the default case of set function */
     SM_TestModeSet(SM_TEST_MODE_EXEC_LVL1);
     NECHECK(DEV_SM_PowerStateSet(PWR_MIX_SLICE_IDX_A55C0,
         DEV_SM_POWER_STATE_ON), SM_ERR_POWER);

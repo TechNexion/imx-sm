@@ -332,7 +332,7 @@ void TEST_ScmiFusa(void)
         {
             for (uint32_t dstLm = 0U; dstLm < SM_NUM_LM; dstLm++)
             {
-                /* Partial init suported for this array */
+                /* Partial init supported for this array */
                 /* coverity[misra_c_2012_rule_9_3_violation] */
                 lmm_rpc_trigger_t trigger =
                 {
@@ -348,7 +348,7 @@ void TEST_ScmiFusa(void)
 
             for (uint32_t dstLm = 0U; dstLm < SM_NUM_LM; dstLm++)
             {
-                /* Partial init suported for this array */
+                /* Partial init supported for this array */
                 /* coverity[misra_c_2012_rule_9_3_violation] */
                 lmm_rpc_trigger_t trigger =
                 {
@@ -386,7 +386,7 @@ void TEST_ScmiFusa(void)
         {
             for (uint32_t dstLm = 0U; dstLm < SM_NUM_LM; dstLm++)
             {
-                /* Partial init suported for this array */
+                /* Partial init supported for this array */
                 /* coverity[misra_c_2012_rule_9_3_violation] */
                 lmm_rpc_trigger_t trigger =
                 {
@@ -407,7 +407,7 @@ void TEST_ScmiFusa(void)
 
             for (uint32_t dstLm = 0U; dstLm < SM_NUM_LM; dstLm++)
             {
-                /* Partial init suported for this array */
+                /* Partial init supported for this array */
                 /* coverity[misra_c_2012_rule_9_3_violation] */
                 lmm_rpc_trigger_t trigger =
                 {
@@ -430,7 +430,7 @@ void TEST_ScmiFusa(void)
 
             for (uint32_t dstLm = 0U; dstLm < SM_NUM_LM; dstLm++)
             {
-                /* Partial init suported for this array */
+                /* Partial init supported for this array */
                 /* coverity[misra_c_2012_rule_9_3_violation] */
                 lmm_rpc_trigger_t trigger =
                 {

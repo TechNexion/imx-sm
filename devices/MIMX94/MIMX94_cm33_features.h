@@ -355,7 +355,7 @@
 #define FSL_FEATURE_FLEXIO_HAS_STATE_MODE (1)
 /* @brief Supports Shifter Logic Mode (FLEXIO_SHIFTCTLn[SMOD]) */
 #define FSL_FEATURE_FLEXIO_HAS_LOGIC_MODE (1)
-/* @brief Supports paralle width (FLEXIO_SHIFTCFGn[PWIDTH]) */
+/* @brief Supports parallel width (FLEXIO_SHIFTCFGn[PWIDTH]) */
 #define FSL_FEATURE_FLEXIO_HAS_PARALLEL_WIDTH (1)
 /* @brief Reset value of the FLEXIO_VERID register */
 #define FSL_FEATURE_FLEXIO_VERID_RESET_VALUE (0x2010003)

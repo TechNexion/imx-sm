@@ -45,7 +45,7 @@
 
 /* Global constant data */
 
-/* Partial init suported for this array */
+/* Partial init supported for this array */
 /* coverity[misra_c_2012_rule_9_3_violation] */
 const lmm_config_t g_lmmConfig[SM_NUM_LM] =
 {

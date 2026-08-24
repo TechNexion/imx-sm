@@ -49,7 +49,7 @@ structures and arrays of structures. The relationship between the configuration 
 is shown in the following diagram. Some of the configuration items bind the mailboxes to
 transport (SMT) to RPC (SCMI) to a logical machine (LM). The LM then sits on top of the
 board port and device (SoC). Any parameter not specified in a configuration will be
-assigned to 0. As a result 0 is used to indicate the detault state for each parameter.
+assigned to 0. As a result 0 is used to indicate the default state for each parameter.
 
 <br>
 @image html cfg_struct.jpg "SM Configuration Structure" width=100%
@@ -731,9 +731,9 @@ The configtool supports the following commands and key=value pairs in the input 
 |             | rtime    | Optional, boot time of LM in uS, relative to start of LM boot loop, max 178 seconds |
 |             | did      | RDC DID for this LM |
 |             | safe     | Safety type is LMM_SAFE_TYPE_\<VAL\>, e.g. ::LMM_SAFE_TYPE_SEENV, default is NSEENV |
-|             | group    | LM group, deault is 0 |
+|             | group    | LM group, default is 0 |
 |             | auto     | Auto boot type is LMM_AUTO_\<VAL\>, e.g. ::LMM_AUTO_BUTTON, default is NONE |
-|             | default  | The deault LM for the debug monitor |
+|             | default  | The default LM for the debug monitor |
 | MODE        | msel     | Alternate boot config index |
 |             | boot     | Optional, boot order starting with 1, undefined/0 = do not boot |
 |             | skip     | Optional, if not 0, ignore error on boot if no image in boot container |
@@ -744,7 +744,7 @@ The configtool supports the following commands and key=value pairs in the input 
 |             | mu       | Index into SDK MU base pointer array, platform side |
 |             | test     | Index into SDK MU base pointer array, client side for testing |
 |             | sma      | Shared memory area address, undefined/0 = MU SRAM |
-|             | priority | MU interrupt priority is IRQ_PRIO_NOPREEMPT_\<VAL\>, e.g. IRQ_PRIO_NOPREEMPT_CRITICAL, deault is NORMAL |
+|             | priority | MU interrupt priority is IRQ_PRIO_NOPREEMPT_\<VAL\>, e.g. IRQ_PRIO_NOPREEMPT_CRITICAL, default is NORMAL |
 | CHANNEL     | xport    | Define a channel of type SM_XPORT_<VAL\>, e.g. ::SM_XPORT_SMT, up to four per mailbox |
 |             | db       | Mailbox doorbell, 0-3 |
 |             | rpc      | RPC type of SM_RPC_<VAL\>, e.g. ::SM_RPC_SCMI |
@@ -759,6 +759,8 @@ The configtool supports the following commands and key=value pairs in the input 
 
 While any DID can be used, it is recommended to use the standard mapping defined in
 the TRDC section of the SoC RM.
+
+Note CRC is for transport reliability only, it is not used for channel authentication.
 
 Configtool Resources {#CONFIGTOOL_RSRC}
 --------------------

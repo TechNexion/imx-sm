@@ -123,20 +123,29 @@ int32_t BRD_SM_Init(int argc, const char * const argv[], uint32_t *mSel)
     if (argc > 1)
     {
         int32_t val = 0;
+        char *endptr;
 
-        /* coverity[misra_c_2012_rule_21_7_violation] */
-        val = atoi(argv[1]);
+        /* Prep for error handling */
+        errno = 0;
 
-        /* Check the val is positive */
-        if (CHECK_I32_POSITIVE(val))
+        /* Convert the value */
+        val = strtol(argv[1], &endptr, 10);
+
+        /* Check for range error */
+        if ((errno != 0) || (val < 0))
         {
-            /* coverity[misra_c_2012_rule_21_7_violation] */
-            *mSel = (uint32_t)(val);
-        }
-        else
-        {
-            /* Set the status if val is negative */
             status = SM_ERR_INVALID_PARAMETERS;
+        }
+
+        /* Check for conversion error */
+        if ((endptr == argv[1]) || (*endptr != '\0'))
+        {
+            status = SM_ERR_INVALID_PARAMETERS;
+        }
+
+        if (status == SM_ERR_SUCCESS)
+        {
+            *mSel = (uint32_t) val;
         }
     }
 

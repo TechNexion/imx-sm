@@ -169,7 +169,7 @@ typedef struct
  *
  * @param[in]     scmiInst  SCMI instance
  *
- * This function initializes SCMI instance data strucures. It also calls to
+ * This function initializes SCMI instance data structures. It also calls to
  * initialize all the associated transport channels. Only called from
  * RPC_SCMI_Init().
  *
@@ -182,7 +182,7 @@ int32_t RPC_SCMI_Init(uint8_t scmiInst);
  *
  * @param[in]     agentId   SCMI agent
  *
- * This function initializes SCMI agent data strucures. It also calls to
+ * This function initializes SCMI agent data structures. It also calls to
  * initialize all the associated transport channels.
  *
  * @return Returns the status (::SM_ERR_SUCCESS = success).
@@ -233,7 +233,7 @@ int32_t RPC_SCMI_P2aTx(uint32_t scmiChannel, uint32_t protocolId,
  *
  * @param[in]     scmiInst  SCMI instance
  *
- * This function resets the SCMI instance data strucures. Its state is
+ * This function resets the SCMI instance data structures. Its state is
  * returned to the initial value configured when first booted. This function
  * is only called from LMM_RpcReset() when an LM is powered off or reset.
  *
@@ -248,7 +248,7 @@ int32_t RPC_SCMI_Reset(uint8_t scmiInst);
  *
  * This function triggers a notification event. The \a trigger structure
  * contains a parameter indicating which SCMI instance is targeted. It also
- * contains the trigger event and event speciic parameters. Only called
+ * contains the trigger event and event specific parameters. Only called
  * from LMM_RpcNotificationTrigger().
  *
  * @return Returns the status (::SM_ERR_SUCCESS = success).

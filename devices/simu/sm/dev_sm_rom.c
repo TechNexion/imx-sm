@@ -84,7 +84,7 @@ int32_t DEV_SM_RomHandoverGet(const rom_handover_t **handover)
     int32_t status = SM_ERR_SUCCESS;
 
     /* Storage for fake handover data */
-    /* Partial init suported for this array */
+    /* Partial init supported for this array */
     /* coverity[misra_c_2012_rule_9_3_violation] */
     static const rom_handover_t s_romHandover =
     {

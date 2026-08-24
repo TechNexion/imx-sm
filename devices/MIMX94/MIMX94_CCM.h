@@ -1703,8 +1703,8 @@ typedef struct {
 #define CCM_LPCG_STATUS0_TMO_ACK_MASK            (0x8U)
 #define CCM_LPCG_STATUS0_TMO_ACK_SHIFT           (3U)
 /*! TMO_ACK - LPCG Clockoff Timeout Acknowledgment status
- *  0b0..LPCG clockoff timeout not occured.
- *  0b1..LPCG clockoff timeout has occured.
+ *  0b0..LPCG clockoff timeout not occurred.
+ *  0b1..LPCG clockoff timeout has occurred.
  */
 #define CCM_LPCG_STATUS0_TMO_ACK(x)              (((uint32_t)(((uint32_t)(x)) << CCM_LPCG_STATUS0_TMO_ACK_SHIFT)) & CCM_LPCG_STATUS0_TMO_ACK_MASK)
 /*! @} */

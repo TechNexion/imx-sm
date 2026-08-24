@@ -107,7 +107,7 @@ int32_t SCMI_ResetDomainAttributes(uint32_t channel, uint32_t domainId,
             uint32_t header;
             uint32_t domainId;
         } msg_tresetd3_t;
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         msg_tresetd3_t *msgTx = (msg_tresetd3_t*) msg;
 
@@ -129,7 +129,7 @@ int32_t SCMI_ResetDomainAttributes(uint32_t channel, uint32_t domainId,
     /* Copy out if no error */
     if (status == SCMI_ERR_SUCCESS)
     {
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         const msg_rresetd3_t *msgRx = (const msg_rresetd3_t*) msg;
 
@@ -186,7 +186,7 @@ int32_t SCMI_Reset(uint32_t channel, uint32_t domainId, uint32_t flags,
             uint32_t flags;
             uint32_t resetState;
         } msg_tresetd4_t;
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         msg_tresetd4_t *msgTx = (msg_tresetd4_t*) msg;
 

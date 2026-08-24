@@ -209,46 +209,46 @@ int32_t RPC_SCMI_ResetDispatchCommand(scmi_caller_t *caller,
         case COMMAND_PROTOCOL_VERSION:
             lenOut = sizeof(msg_treset0_t);
             status = ResetProtocolVersion(caller,
-                /* Pointer coversion required from comm buffer */
+                /* Pointer conversion required from comm buffer */
                 /* coverity[misra_c_2012_rule_11_3_violation] */
                 (const scmi_msg_header_t*) in, (msg_treset0_t*) out);
             break;
         case COMMAND_PROTOCOL_ATTRIBUTES:
             lenOut = sizeof(msg_treset1_t);
             status = ResetProtocolAttributes(caller,
-                /* Pointer coversion required from comm buffer */
+                /* Pointer conversion required from comm buffer */
                 /* coverity[misra_c_2012_rule_11_3_violation] */
                 (const scmi_msg_header_t*) in, (msg_treset1_t*) out);
             break;
         case COMMAND_PROTOCOL_MESSAGE_ATTRIBUTES:
             lenOut = sizeof(msg_treset2_t);
             status = ResetProtocolMessageAttributes(caller,
-                /* Pointer coversion required from comm buffer */
+                /* Pointer conversion required from comm buffer */
                 /* coverity[misra_c_2012_rule_11_3_violation] */
                 (const msg_rreset2_t*) in, (msg_treset2_t*) out);
             break;
         case COMMAND_RESET_DOMAIN_ATTRIBUTES:
             lenOut = sizeof(msg_treset3_t);
-            /* Pointer coversion required from comm buffer */
+            /* Pointer conversion required from comm buffer */
             /* coverity[misra_c_2012_rule_11_3_violation] */
             status = ResetDomainAttributes(caller, (const msg_rreset3_t*) in,
-                /* Pointer coversion required from comm buffer */
+                /* Pointer conversion required from comm buffer */
                 /* coverity[misra_c_2012_rule_11_3_violation] */
                 (msg_treset3_t*) out);
             break;
         case COMMAND_RESET:
             lenOut = sizeof(const scmi_msg_status_t);
-            /* Pointer coversion required from comm buffer */
+            /* Pointer conversion required from comm buffer */
             /* coverity[misra_c_2012_rule_11_3_violation] */
             status = Reset(caller, (const msg_rreset4_t*) in,
-                /* Pointer coversion required from comm buffer */
+                /* Pointer conversion required from comm buffer */
                 /* coverity[misra_c_2012_rule_11_3_violation] */
                 (const scmi_msg_status_t*) out);
             break;
         case COMMAND_NEGOTIATE_PROTOCOL_VERSION:
             lenOut = sizeof(const scmi_msg_status_t);
             status = ResetNegotiateProtocolVersion(caller,
-                /* Pointer coversion required from comm buffer */
+                /* Pointer conversion required from comm buffer */
                 /* coverity[misra_c_2012_rule_11_3_violation] */
                 (const msg_rreset16_t*) in, (const scmi_msg_status_t*) out);
             break;
@@ -471,7 +471,7 @@ static int32_t ResetDomainAttributes(const scmi_caller_t *caller,
     if (status == SM_ERR_SUCCESS)
     {
         status = LMM_ResetDomainNameGet(caller->lmId, in->domainId,
-            /* Pointer coversion required from comm buffer */
+            /* Pointer conversion required from comm buffer */
             /* coverity[misra_c_2012_rule_11_3_violation] */
             (string*) &nameAddr, NULL);
     }
@@ -479,7 +479,7 @@ static int32_t ResetDomainAttributes(const scmi_caller_t *caller,
     /* Return results */
     if (status == SM_ERR_SUCCESS)
     {
-        /* Sync responses only, no notificaions */
+        /* Sync responses only, no notifications */
         out->attributes
             = RESET_ATTR_ASYNC(0UL)
             | RESET_ATTR_NOTIFICATIONS(0UL)

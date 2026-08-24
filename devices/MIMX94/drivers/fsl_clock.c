@@ -138,7 +138,7 @@ static const uint8_t s_clockSourceParent[CLOCK_NUM_SRC] =
     [CLOCK_SRC_LDBPLL] = CLOCK_SRC_LDBPLL_VCO
 };
 
-/* Partial init suported for this array */
+/* Partial init supported for this array */
 /* coverity[misra_c_2012_rule_9_3_violation] */
 const uint8_t g_clockRootMux[CLOCK_NUM_ROOT][CLOCK_NUM_ROOT_MUX_SEL] =
 {
@@ -786,7 +786,7 @@ const uint8_t g_clockRootMux[CLOCK_NUM_ROOT][CLOCK_NUM_ROOT_MUX_SEL] =
 /* CCM GPR-selected clocks may be sources/roots.  Encode selections
  * that map to roots as offset from CLOCK_NUM_SRC for unique mapping.
  */
-/* Partial init suported for this array */
+/* Partial init supported for this array */
 /* coverity[misra_c_2012_rule_9_3_violation] */
 const ccm_gpr_sel_attr_t g_clockGprSel[CLOCK_NUM_GPR_SEL] =
 {
@@ -1651,7 +1651,7 @@ bool CLOCK_SourceSetRate(uint32_t sourceIdx, uint64_t rate,
     if (updateRate)
     {
         /* Overclocking of clock sources is not supported.  Floor rounding
-         * rule can be met when hardare supports exact requested rate.  Closest
+         * rule can be met when hardware supports exact requested rate.  Closest
          * rounding rule handled same as ceiling rounding rule.
          */
         if (roundRule == CLOCK_ROUND_RULE_FLOOR)

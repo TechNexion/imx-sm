@@ -77,7 +77,7 @@ static uint32_t wkupGpioCtrl1 = 0U;
 
 /* Global constant data */
 
-/* Partial init suported for this array */
+/* Partial init supported for this array */
 /* coverity[misra_c_2012_rule_9_3_violation] */
 const dev_config_t g_devConfig = SM_DEV_CONFIG_DATA;
 

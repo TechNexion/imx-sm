@@ -552,7 +552,7 @@ typedef enum IRQn {
  */
 typedef enum _asrc_clock_source
 {
-    kASRC_ClockSourceNotAvalible    = -1,          /**< not avalible */
+    kASRC_ClockSourceNotAvalible    = -1,          /**< not available */
     kASRC_ClockSourceBitClock0_AUD_PLL_DIV_CLK0 = 0U, /**< AUD PLL DIV CLK0 */
     kASRC_ClockSourceBitClock1_AUD_PLL_DIV_CLK1 = 1U, /**< AUD PLL DIV CLK1 */
     kASRC_ClockSourceBitClock2_MCLKOUT_0 = 2U,     /**< MCLKOUT 0 */

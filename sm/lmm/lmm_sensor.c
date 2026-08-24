@@ -205,7 +205,7 @@ int32_t LMM_SensorEnable(uint32_t lmId, uint32_t sensorId, bool enable,
             {
                 if ((tp & 1U) != 0U)
                 {
-                    /* Clear the theshold point */
+                    /* Clear the threshold point */
                     /*
                      * False Positive: The sensorId value of zero is associated with
                      * the device layer function. Its handling is correctly
@@ -311,7 +311,7 @@ void LMM_SensorEvent(uint32_t sensorId, uint8_t tripPoint, uint8_t dir)
     /* Dispatch for all LM */
     for (uint32_t dstLm = 0U; dstLm < SM_NUM_LM; dstLm++)
     {
-        /* Partial init suported for this array */
+        /* Partial init supported for this array */
         /* coverity[misra_c_2012_rule_9_3_violation] */
         lmm_rpc_trigger_t trigger =
         {

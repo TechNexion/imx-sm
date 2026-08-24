@@ -143,13 +143,13 @@ int32_t DEV_SM_SensorConfigStart(uint32_t sensorId, bool secAccess)
         /* Panic temps */
         const int64_t panicTemp[4] =
         {
-            9700,   /* 00 - Commerical 0C to 95C */
+            9700,   /* 00 - Commercial 0C to 95C */
             12700,  /* 01 - Ext. Industrial -40C to 125C */
             10700,  /* 10 - Industrial -40C to 105C */
             12700   /* 11 - Automotive -40C to 125C */
         };
 
-        /* Get default confg */
+        /* Get default config */
         TMPSNS_GetDefaultConfig(&config);
 
         /* Config for periodic one-shot */

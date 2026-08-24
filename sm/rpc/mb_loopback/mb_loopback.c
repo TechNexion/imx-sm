@@ -98,7 +98,7 @@ int32_t MB_LOOPBACK_DoorbellRing(uint8_t inst, uint8_t db)
     /* Directly call service */
     if (status == SM_ERR_SUCCESS)
     {
-        /* Partial init suported for this array */
+        /* Partial init supported for this array */
         /* coverity[misra_c_2012_rule_9_3_violation] */
         static const mb_lb_config_t s_mbLbConfig[SM_NUM_MB_LOOPBACK] =
         {

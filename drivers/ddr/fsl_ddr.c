@@ -761,7 +761,7 @@ static uint32_t DDR_GetRefreshDivider(void)
     }
 
     /* Determine if refresh rate divider reported by the DRAM MR4 is
-     * greater than nominal to adjust refresh rate acordingly
+     * greater than nominal to adjust refresh rate accordingly
      */
     if (lpddr5 == true)
     {

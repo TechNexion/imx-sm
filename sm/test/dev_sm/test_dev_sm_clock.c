@@ -218,7 +218,7 @@ void TEST_DevSmClock(void)
     NECHECK(DEV_SM_ClockExtendedSet(DEV_SM_NUM_CLOCK,
         DEV_SM_CLOCK_EXT_SSC, 0x0U), SM_ERR_NOT_FOUND);
 
-    /* To execute the default swtich case of DEV_SM_ClockExtendedSet &
+    /* To execute the default switch case of DEV_SM_ClockExtendedSet &
      * DEV_SM_ClockExtendedGet */
     NECHECK(DEV_SM_ClockExtendedSet(DEV_SM_NUM_CLOCK,
         DEV_SM_CLOCK_EXT_SSC + 1U, 0x0U), SM_ERR_NOT_FOUND);
@@ -236,7 +236,7 @@ void TEST_DevSmClock(void)
 
     /*
      * To cover the default case where clockId is CLOCK_SRC_EXT2 and
-     * round select doesn't belogs any of the following:
+     * round select doesn't belongs any of the following:
      * DEV_SM_CLOCK_ROUND_DOWN, DEV_SM_CLOCK_ROUND_UP,
      * DEV_SM_CLOCK_ROUND_AUTO
      */
@@ -245,7 +245,7 @@ void TEST_DevSmClock(void)
 
     /*
      * To cover the default case where clockId is CLOCK_SRC_EXT
-     * and round select doesn't belogs any of the following:
+     * and round select doesn't belongs any of the following:
      * DEV_SM_CLOCK_ROUND_DOWN, DEV_SM_CLOCK_ROUND_UP,
      * DEV_SM_CLOCK_ROUND_AUTO
      */

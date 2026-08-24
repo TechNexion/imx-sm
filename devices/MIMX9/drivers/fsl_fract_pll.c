@@ -314,7 +314,7 @@ static bool FRACTPLL_DynamicSetRate(uint32_t pllIdx, uint64_t vcoRate)
         bool pllActive = FRACTPLL_GetEnable(pllIdx, PLL_CTRL_POWERUP_MASK);
 
         /* Dynamic set rate requires fractional PLL to be active and
-         * initalized with default MFD
+         * initialized with default MFD
          */
         if (g_pllAttrs[pllIdx].isFrac && pllActive &&
             (pll->DENOMINATOR.RW == PLL_DENOMINATOR_MFD(CLOCK_PLL_MFD)))
@@ -363,7 +363,7 @@ bool FRACTPLL_SetRate(uint32_t pllIdx, bool vcoOp, uint64_t rate)
             if ((rate >= ES_MIN_HZ_PLLVCO) &&
                 (rate <= ES_MAX_HZ_PLLVCO))
             {
-                /* Attempt to dyanmically update VCO */
+                /* Attempt to dynamically update VCO */
                 if (FRACTPLL_DynamicSetRate(pllIdx, rate))
                 {
                     updateRate = true;

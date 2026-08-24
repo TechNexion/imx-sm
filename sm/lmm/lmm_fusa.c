@@ -193,7 +193,7 @@ int32_t LMM_FusaFaultSet(const lmm_fusa_id_t *caller, uint32_t faultId,
         /* Send FuSa fault clear notification */
         for (uint32_t dstLm = 0U; dstLm < SM_NUM_LM; dstLm++)
         {
-            /* Partial init suported for this array */
+            /* Partial init supported for this array */
             /* coverity[misra_c_2012_rule_9_3_violation] */
             lmm_rpc_trigger_t trigger =
             {
@@ -248,7 +248,7 @@ int32_t LMM_FusaFaultRecover(uint32_t faultId, uint32_t *reaction,
     /* Send FuSa fault set notification */
     for (uint32_t dstLm = 0U; dstLm < SM_NUM_LM; dstLm++)
     {
-        /* Partial init suported for this array */
+        /* Partial init supported for this array */
         /* coverity[misra_c_2012_rule_9_3_violation] */
         lmm_rpc_trigger_t trigger =
         {
@@ -274,7 +274,7 @@ void LMM_FusaFaultCleared(uint32_t faultId)
     /* Send FuSa fault clear notification */
     for (uint32_t dstLm = 0U; dstLm < SM_NUM_LM; dstLm++)
     {
-        /* Partial init suported for this array */
+        /* Partial init supported for this array */
         /* coverity[misra_c_2012_rule_9_3_violation] */
         lmm_rpc_trigger_t trigger =
         {

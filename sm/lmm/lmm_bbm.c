@@ -196,7 +196,7 @@ void LMM_BbmRtcAlarmEvent(uint32_t rtcId)
             if (s_rtcInfo[rtcId].alarmTime[dstLm]
                 <= s_rtcInfo[rtcId].updateTime)
             {
-                /* Partial init suported for this array */
+                /* Partial init supported for this array */
                 /* coverity[misra_c_2012_rule_9_3_violation] */
                 lmm_rpc_trigger_t trigger =
                 {
@@ -236,7 +236,7 @@ void LMM_BbmRtcRolloverEvent(uint32_t rtcId)
     /* Dispatch for all LM */
     for (uint32_t dstLm = 0U; dstLm < SM_NUM_LM; dstLm++)
     {
-        /* Partial init suported for this array */
+        /* Partial init supported for this array */
         /* coverity[misra_c_2012_rule_9_3_violation] */
         lmm_rpc_trigger_t trigger =
         {
@@ -257,7 +257,7 @@ void LMM_BbmRtcUpdateEvent(uint32_t rtcId)
     /* Dispatch for all LM */
     for (uint32_t dstLm = 0U; dstLm < SM_NUM_LM; dstLm++)
     {
-        /* Partial init suported for this array */
+        /* Partial init supported for this array */
         /* coverity[misra_c_2012_rule_9_3_violation] */
         lmm_rpc_trigger_t trigger =
         {

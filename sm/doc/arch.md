@@ -38,6 +38,9 @@ the FuSa software (optional) to manage the system. On i.MX9, the M33 core in the
 the SM. The other cores (e.g. A55, M7) are user cores and communicate with the SM via an SCMI protocol. SM owns
 the M33 core and does **not support customers adding workloads to this core**.
 
+The SM is a bare-metal application. Beyond boot, all work is done in interrupts that run to completion. It does
+not allow concurrent ISRs. Functions in the SM are intentionally not designed to handle reentrant concurrency.
+
 In the NXP SM, the independent "systems" consisting of a collection of cores and IP is called a Logical Machine
 (LM). Logical machines can be independently booted, reset, powered off, transitioned to a low power state, wake
 due to a wake event, etc. just as if they were independent SoCs.
@@ -76,6 +79,9 @@ Safety always requires the SM. Some i.MX SoCs with no AP boot ROM require an SM.
 Also note the SM is doing **system** management, not just SoC management. It is responsible for the PMIC
 (or a discrete regulator equivalent), board sensors and other board resources such as power domains,
 clocks, etc. and the handling of system-level faults.
+
+The non-FuSa SM does not handle security related data and as a result does not require crypto or fault
+injection defensive measures be implemented.
 
 System View {#SYS_ARCH}
 ===========

@@ -62,7 +62,7 @@ FLAGS += ${WARNS}
 # -MMD = generate dependency files for non-system headers
 #
 # OPTIMIZATION
-# -Og = optimzation for debug
+# -Og = optimization for debug
 #
 # DEBUG
 # -g = enable debug info generation

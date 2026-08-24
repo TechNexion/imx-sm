@@ -48,7 +48,7 @@
 typedef struct {
   __IO uint32_t STRIPING_GRANULE;                  /**< Striping Granule Register, offset: 0x0 */
   __IO uint32_t TEXFMTENABLE;                      /**< TEXFMT Enable Register, offset: 0x4 */
-  __IO uint32_t GPURESET;                          /**< GPU RESET Relase Register, offset: 0x8 */
+  __IO uint32_t GPURESET;                          /**< GPU RESET Release Register, offset: 0x8 */
 } BLK_CTRL_GPUMIX_Type;
 
 /* ----------------------------------------------------------------------------
@@ -78,7 +78,7 @@ typedef struct {
 #define BLK_CTRL_GPUMIX_TEXFMTENABLE_TEXFMTENABLE(x) (((uint32_t)(((uint32_t)(x)) << BLK_CTRL_GPUMIX_TEXFMTENABLE_TEXFMTENABLE_SHIFT)) & BLK_CTRL_GPUMIX_TEXFMTENABLE_TEXFMTENABLE_MASK)
 /*! @} */
 
-/*! @name GPURESET - GPU RESET Relase Register */
+/*! @name GPURESET - GPU RESET Release Register */
 /*! @{ */
 
 #define BLK_CTRL_GPUMIX_GPURESET_GPURR_MASK  (0x1U)

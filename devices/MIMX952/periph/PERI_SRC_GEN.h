@@ -1163,49 +1163,49 @@ typedef struct {
 
 #define SRC_GEN_SRDR_RSTR_0_RDIS_MASK            (0x1U)
 #define SRC_GEN_SRDR_RSTR_0_RDIS_SHIFT           (0U)
-/*! RSTR_0_RDIS - configuration bit to disbale reset of reset region ANAMIX by reset event
+/*! RSTR_0_RDIS - configuration bit to disable reset of reset region ANAMIX by reset event
  *  0b0..reset of reset region ANAMIX by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_0_RDIS(x)              (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_0_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_0_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_1_RDIS_MASK            (0x2U)
 #define SRC_GEN_SRDR_RSTR_1_RDIS_SHIFT           (1U)
-/*! RSTR_1_RDIS - configuration bit to disbale reset of reset region AONMIX_TOP by reset event
+/*! RSTR_1_RDIS - configuration bit to disable reset of reset region AONMIX_TOP by reset event
  *  0b0..reset of reset region AONMIX_TOP by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_1_RDIS(x)              (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_1_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_1_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_2_RDIS_MASK            (0x4U)
 #define SRC_GEN_SRDR_RSTR_2_RDIS_SHIFT           (2U)
-/*! RSTR_2_RDIS - configuration bit to disbale reset of reset region AONMIX_M33 by reset event
+/*! RSTR_2_RDIS - configuration bit to disable reset of reset region AONMIX_M33 by reset event
  *  0b0..reset of reset region AONMIX_M33 by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_2_RDIS(x)              (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_2_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_2_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_3_RDIS_MASK            (0x8U)
 #define SRC_GEN_SRDR_RSTR_3_RDIS_SHIFT           (3U)
-/*! RSTR_3_RDIS - configuration bit to disbale reset of reset region AONMIX_ELE by reset event
+/*! RSTR_3_RDIS - configuration bit to disable reset of reset region AONMIX_ELE by reset event
  *  0b0..reset of reset region AONMIX_ELE by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_3_RDIS(x)              (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_3_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_3_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_4_RDIS_MASK            (0x10U)
 #define SRC_GEN_SRDR_RSTR_4_RDIS_SHIFT           (4U)
-/*! RSTR_4_RDIS - configuration bit to disbale reset of reset region BBSMMIX by reset event
+/*! RSTR_4_RDIS - configuration bit to disable reset of reset region BBSMMIX by reset event
  *  0b0..reset of reset region BBSMMIX by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_4_RDIS(x)              (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_4_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_4_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_5_RDIS_MASK            (0x20U)
 #define SRC_GEN_SRDR_RSTR_5_RDIS_SHIFT           (5U)
-/*! RSTR_5_RDIS - configuration bit to disbale reset of reset region CAMERAMIX by reset event
+/*! RSTR_5_RDIS - configuration bit to disable reset of reset region CAMERAMIX by reset event
  *  0b0..reset of reset region CAMERAMIX by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_5_RDIS(x)              (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_5_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_5_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_6_RDIS_MASK            (0x40U)
 #define SRC_GEN_SRDR_RSTR_6_RDIS_SHIFT           (6U)
-/*! RSTR_6_RDIS - configuration bit to disbale reset of reset region CCMSRCGPCMIX by reset event
+/*! RSTR_6_RDIS - configuration bit to disable reset of reset region CCMSRCGPCMIX by reset event
  *  0b0..reset of reset region CCMSRCGPCMIX by reset event is not disabled
  *  0b1..reset of reset region CCMSRCGPCMIX by reset event is disabled
  */
@@ -1213,126 +1213,126 @@ typedef struct {
 
 #define SRC_GEN_SRDR_RSTR_7_RDIS_MASK            (0x80U)
 #define SRC_GEN_SRDR_RSTR_7_RDIS_SHIFT           (7U)
-/*! RSTR_7_RDIS - configuration bit to disbale reset of reset region CORTEXAMIX_CORE0 by reset event
+/*! RSTR_7_RDIS - configuration bit to disable reset of reset region CORTEXAMIX_CORE0 by reset event
  *  0b0..reset of reset region CORTEXAMIX_CORE0 by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_7_RDIS(x)              (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_7_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_7_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_8_RDIS_MASK            (0x100U)
 #define SRC_GEN_SRDR_RSTR_8_RDIS_SHIFT           (8U)
-/*! RSTR_8_RDIS - configuration bit to disbale reset of reset region CORTEXAMIX_CORE1 by reset event
+/*! RSTR_8_RDIS - configuration bit to disable reset of reset region CORTEXAMIX_CORE1 by reset event
  *  0b0..reset of reset region CORTEXAMIX_CORE1 by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_8_RDIS(x)              (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_8_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_8_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_9_RDIS_MASK            (0x200U)
 #define SRC_GEN_SRDR_RSTR_9_RDIS_SHIFT           (9U)
-/*! RSTR_9_RDIS - configuration bit to disbale reset of reset region CORTEXAMIX_CORE2 by reset event
+/*! RSTR_9_RDIS - configuration bit to disable reset of reset region CORTEXAMIX_CORE2 by reset event
  *  0b0..reset of reset region CORTEXAMIX_CORE2 by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_9_RDIS(x)              (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_9_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_9_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_10_RDIS_MASK           (0x400U)
 #define SRC_GEN_SRDR_RSTR_10_RDIS_SHIFT          (10U)
-/*! RSTR_10_RDIS - configuration bit to disbale reset of reset region CORTEXAMIX_CORE3 by reset event
+/*! RSTR_10_RDIS - configuration bit to disable reset of reset region CORTEXAMIX_CORE3 by reset event
  *  0b0..reset of reset region CORTEXAMIX_CORE3 by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_10_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_10_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_10_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_11_RDIS_MASK           (0x800U)
 #define SRC_GEN_SRDR_RSTR_11_RDIS_SHIFT          (11U)
-/*! RSTR_11_RDIS - configuration bit to disbale reset of reset region CORTEXAMIX_PLATFORM by reset event
+/*! RSTR_11_RDIS - configuration bit to disable reset of reset region CORTEXAMIX_PLATFORM by reset event
  *  0b0..reset of reset region CORTEXAMIX_PLATFORM by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_11_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_11_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_11_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_12_RDIS_MASK           (0x1000U)
 #define SRC_GEN_SRDR_RSTR_12_RDIS_SHIFT          (12U)
-/*! RSTR_12_RDIS - configuration bit to disbale reset of reset region DDRMIX_TOP by reset event
+/*! RSTR_12_RDIS - configuration bit to disable reset of reset region DDRMIX_TOP by reset event
  *  0b0..reset of reset region DDRMIX_TOP by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_12_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_12_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_12_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_13_RDIS_MASK           (0x2000U)
 #define SRC_GEN_SRDR_RSTR_13_RDIS_SHIFT          (13U)
-/*! RSTR_13_RDIS - configuration bit to disbale reset of reset region DDRMIX_PHY by reset event
+/*! RSTR_13_RDIS - configuration bit to disable reset of reset region DDRMIX_PHY by reset event
  *  0b0..reset of reset region DDRMIX_PHY by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_13_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_13_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_13_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_14_RDIS_MASK           (0x4000U)
 #define SRC_GEN_SRDR_RSTR_14_RDIS_SHIFT          (14U)
-/*! RSTR_14_RDIS - configuration bit to disbale reset of reset region DISPLAYMIX by reset event
+/*! RSTR_14_RDIS - configuration bit to disable reset of reset region DISPLAYMIX by reset event
  *  0b0..reset of reset region DISPLAYMIX by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_14_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_14_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_14_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_15_RDIS_MASK           (0x8000U)
 #define SRC_GEN_SRDR_RSTR_15_RDIS_SHIFT          (15U)
-/*! RSTR_15_RDIS - configuration bit to disbale reset of reset region GPUMIX by reset event
+/*! RSTR_15_RDIS - configuration bit to disable reset of reset region GPUMIX by reset event
  *  0b0..reset of reset region GPUMIX by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_15_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_15_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_15_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_16_RDIS_MASK           (0x10000U)
 #define SRC_GEN_SRDR_RSTR_16_RDIS_SHIFT          (16U)
-/*! RSTR_16_RDIS - configuration bit to disbale reset of reset region HSIOMIX_TOP by reset event
+/*! RSTR_16_RDIS - configuration bit to disable reset of reset region HSIOMIX_TOP by reset event
  *  0b0..reset of reset region HSIOMIX_TOP by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_16_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_16_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_16_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_17_RDIS_MASK           (0x20000U)
 #define SRC_GEN_SRDR_RSTR_17_RDIS_SHIFT          (17U)
-/*! RSTR_17_RDIS - configuration bit to disbale reset of reset region HSIOMIX_WAON by reset event
+/*! RSTR_17_RDIS - configuration bit to disable reset of reset region HSIOMIX_WAON by reset event
  *  0b0..reset of reset region HSIOMIX_WAON by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_17_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_17_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_17_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_18_RDIS_MASK           (0x40000U)
 #define SRC_GEN_SRDR_RSTR_18_RDIS_SHIFT          (18U)
-/*! RSTR_18_RDIS - configuration bit to disbale reset of reset region M7MIX by reset event
+/*! RSTR_18_RDIS - configuration bit to disable reset of reset region M7MIX by reset event
  *  0b0..reset of reset region M7MIX by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_18_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_18_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_18_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_19_RDIS_MASK           (0x80000U)
 #define SRC_GEN_SRDR_RSTR_19_RDIS_SHIFT          (19U)
-/*! RSTR_19_RDIS - configuration bit to disbale reset of reset region NETCMIX by reset event
+/*! RSTR_19_RDIS - configuration bit to disable reset of reset region NETCMIX by reset event
  *  0b0..reset of reset region NETCMIX by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_19_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_19_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_19_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_20_RDIS_MASK           (0x100000U)
 #define SRC_GEN_SRDR_RSTR_20_RDIS_SHIFT          (20U)
-/*! RSTR_20_RDIS - configuration bit to disbale reset of reset region NOCMIX by reset event
+/*! RSTR_20_RDIS - configuration bit to disable reset of reset region NOCMIX by reset event
  *  0b0..reset of reset region NOCMIX by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_20_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_20_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_20_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_21_RDIS_MASK           (0x200000U)
 #define SRC_GEN_SRDR_RSTR_21_RDIS_SHIFT          (21U)
-/*! RSTR_21_RDIS - configuration bit to disbale reset of reset region NPUMIX by reset event
+/*! RSTR_21_RDIS - configuration bit to disable reset of reset region NPUMIX by reset event
  *  0b0..reset of reset region NPUMIX by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_21_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_21_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_21_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_22_RDIS_MASK           (0x400000U)
 #define SRC_GEN_SRDR_RSTR_22_RDIS_SHIFT          (22U)
-/*! RSTR_22_RDIS - configuration bit to disbale reset of reset region VPUMIX by reset event
+/*! RSTR_22_RDIS - configuration bit to disable reset of reset region VPUMIX by reset event
  *  0b0..reset of reset region VPUMIX by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_22_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_22_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_22_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_23_RDIS_MASK           (0x800000U)
 #define SRC_GEN_SRDR_RSTR_23_RDIS_SHIFT          (23U)
-/*! RSTR_23_RDIS - configuration bit to disbale reset of reset region WAKEUPMIX_TOP by reset event
+/*! RSTR_23_RDIS - configuration bit to disable reset of reset region WAKEUPMIX_TOP by reset event
  *  0b0..reset of reset region WAKEUPMIX_TOP by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_23_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_23_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_23_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_24_RDIS_MASK           (0x1000000U)
 #define SRC_GEN_SRDR_RSTR_24_RDIS_SHIFT          (24U)
-/*! RSTR_24_RDIS - configuration bit to disbale reset of reset region WAKEUPMIX_JTAG by reset event
+/*! RSTR_24_RDIS - configuration bit to disable reset of reset region WAKEUPMIX_JTAG by reset event
  *  0b0..reset of reset region WAKEUPMIX_JTAG by reset event is not disabled
  *  0b1..reset of reset region WAKEUPMIX_JTAG by reset event is disabled
  */
@@ -1340,14 +1340,14 @@ typedef struct {
 
 #define SRC_GEN_SRDR_RSTR_25_RDIS_MASK           (0x2000000U)
 #define SRC_GEN_SRDR_RSTR_25_RDIS_SHIFT          (25U)
-/*! RSTR_25_RDIS - configuration bit to disbale reset of reset region WAKEUPMIX_WDOG_3_4 by reset event
+/*! RSTR_25_RDIS - configuration bit to disable reset of reset region WAKEUPMIX_WDOG_3_4 by reset event
  *  0b0..reset of reset region WAKEUPMIX_WDOG_3_4 by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_25_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_25_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_25_RDIS_MASK)
 
 #define SRC_GEN_SRDR_RSTR_26_RDIS_MASK           (0x4000000U)
 #define SRC_GEN_SRDR_RSTR_26_RDIS_SHIFT          (26U)
-/*! RSTR_26_RDIS - configuration bit to disbale reset of reset region WAKEUPMIX_WDOG_5 by reset event
+/*! RSTR_26_RDIS - configuration bit to disable reset of reset region WAKEUPMIX_WDOG_5 by reset event
  *  0b0..reset of reset region WAKEUPMIX_WDOG_5 by reset event is not disabled
  */
 #define SRC_GEN_SRDR_RSTR_26_RDIS(x)             (((uint32_t)(((uint32_t)(x)) << SRC_GEN_SRDR_RSTR_26_RDIS_SHIFT)) & SRC_GEN_SRDR_RSTR_26_RDIS_MASK)
@@ -1517,32 +1517,32 @@ typedef struct {
 #define SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_HSIOMIX_TOP_MASK (0x400000U)
 #define SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_HSIOMIX_TOP_SHIFT (22U)
 /*! DISABLE_SAFE_STATE_HSIOMIX_TOP - Disable CCMSRCGPC handshake with HSIOMIX_TOP
- *  0b0..CCMSRCGPCMIX will handshake wtih HSIOMIX_TOP
- *  0b1..CCMSRCGPCMIX will not handshake wtih HSIOMIX_TOP
+ *  0b0..CCMSRCGPCMIX will handshake with HSIOMIX_TOP
+ *  0b1..CCMSRCGPCMIX will not handshake with HSIOMIX_TOP
  */
 #define SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_HSIOMIX_TOP(x) (((uint32_t)(((uint32_t)(x)) << SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_HSIOMIX_TOP_SHIFT)) & SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_HSIOMIX_TOP_MASK)
 
 #define SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_NETCMIX_MASK (0x800000U)
 #define SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_NETCMIX_SHIFT (23U)
 /*! DISABLE_SAFE_STATE_NETCMIX - Disable CCMSRCGPC handshake with NETCMIX
- *  0b0..CCMSRCGPCMIX will handshake wtih NETCMIX
- *  0b1..CCMSRCGPCMIX will not handshake wtih NETCMIX
+ *  0b0..CCMSRCGPCMIX will handshake with NETCMIX
+ *  0b1..CCMSRCGPCMIX will not handshake with NETCMIX
  */
 #define SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_NETCMIX(x) (((uint32_t)(((uint32_t)(x)) << SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_NETCMIX_SHIFT)) & SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_NETCMIX_MASK)
 
 #define SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_WAKEUPMIX_WDOG_3_4_MASK (0x1000000U)
 #define SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_WAKEUPMIX_WDOG_3_4_SHIFT (24U)
 /*! DISABLE_SAFE_STATE_WAKEUPMIX_WDOG_3_4 - Disable CCMSRCGPC handshake with WAKEUPMIX_WDOG_3_4
- *  0b0..CCMSRCGPCMIX will handshake wtih WAKEUPMIX_WDOG_3_4
- *  0b1..CCMSRCGPCMIX will not handshake wtih WAKEUPMIX_WDOG_3_4
+ *  0b0..CCMSRCGPCMIX will handshake with WAKEUPMIX_WDOG_3_4
+ *  0b1..CCMSRCGPCMIX will not handshake with WAKEUPMIX_WDOG_3_4
  */
 #define SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_WAKEUPMIX_WDOG_3_4(x) (((uint32_t)(((uint32_t)(x)) << SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_WAKEUPMIX_WDOG_3_4_SHIFT)) & SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_WAKEUPMIX_WDOG_3_4_MASK)
 
 #define SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_WAKEUPMIX_WDOG_5_MASK (0x2000000U)
 #define SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_WAKEUPMIX_WDOG_5_SHIFT (25U)
 /*! DISABLE_SAFE_STATE_WAKEUPMIX_WDOG_5 - Disable CCMSRCGPC handshake with WAKEUPMIX_WDOG_5
- *  0b0..CCMSRCGPCMIX will handshake wtih WAKEUPMIX_WDOG_5
- *  0b1..CCMSRCGPCMIX will not handshake wtih WAKEUPMIX_WDOG_5
+ *  0b0..CCMSRCGPCMIX will handshake with WAKEUPMIX_WDOG_5
+ *  0b1..CCMSRCGPCMIX will not handshake with WAKEUPMIX_WDOG_5
  */
 #define SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_WAKEUPMIX_WDOG_5(x) (((uint32_t)(((uint32_t)(x)) << SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_WAKEUPMIX_WDOG_5_SHIFT)) & SRC_GEN_MISC_CTRL_DISABLE_SAFE_STATE_WAKEUPMIX_WDOG_5_MASK)
 /*! @} */

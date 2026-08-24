@@ -174,7 +174,7 @@ void BBNSM_RTC_SetSeconds(BBNSM_Type *base, uint32_t seconds)
     base->BBNSM_RTC_MS = (uint32_t)(seconds >> 17U);
     base->BBNSM_RTC_LS = (uint32_t)(seconds << 15U);
 
-    /* Reenable RTC in case that it was enabled before */
+    /* Re-enable RTC in case that it was enabled before */
     if ((origCtrl & BBNSM_BBNSM_CTRL_RTC_EN(0x2)) != 0U)
     {
         base->BBNSM_CTRL = clrCtrl | BBNSM_BBNSM_CTRL_RTC_EN(0x2);
@@ -326,7 +326,7 @@ void BBNSM_RTC_SetTicks(BBNSM_Type *base, uint64_t ticks)
     base->BBNSM_RTC_MS = (uint32_t)(ticks >> 32U);
     base->BBNSM_RTC_LS = (uint32_t)(ticks & 0xFFFFFFFFU);
 
-    /* Reenable RTC in case that it was enabled before */
+    /* Re-enable RTC in case that it was enabled before */
     if ((origCtrl & BBNSM_BBNSM_CTRL_RTC_EN(0x2)) != 0U)
     {
         base->BBNSM_CTRL = clrCtrl | BBNSM_BBNSM_CTRL_RTC_EN(0x2);

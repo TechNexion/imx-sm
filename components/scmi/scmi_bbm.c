@@ -96,7 +96,7 @@ int32_t SCMI_BbmGprSet(uint32_t channel, uint32_t index, uint32_t value)
             uint32_t index;
             uint32_t value;
         } msg_tbbmd3_t;
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         msg_tbbmd3_t *msgTx = (msg_tbbmd3_t*) msg;
 
@@ -154,7 +154,7 @@ int32_t SCMI_BbmGprGet(uint32_t channel, uint32_t index, uint32_t *value)
             uint32_t header;
             uint32_t index;
         } msg_tbbmd4_t;
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         msg_tbbmd4_t *msgTx = (msg_tbbmd4_t*) msg;
 
@@ -175,7 +175,7 @@ int32_t SCMI_BbmGprGet(uint32_t channel, uint32_t index, uint32_t *value)
     /* Copy out if no error */
     if (status == SCMI_ERR_SUCCESS)
     {
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         const msg_rbbmd4_t *msgRx = (const msg_rbbmd4_t*) msg;
 
@@ -227,7 +227,7 @@ int32_t SCMI_BbmRtcAttributes(uint32_t channel, uint32_t rtcId,
             uint32_t header;
             uint32_t rtcId;
         } msg_tbbmd5_t;
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         msg_tbbmd5_t *msgTx = (msg_tbbmd5_t*) msg;
 
@@ -248,7 +248,7 @@ int32_t SCMI_BbmRtcAttributes(uint32_t channel, uint32_t rtcId,
     /* Copy out if no error */
     if (status == SCMI_ERR_SUCCESS)
     {
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         const msg_rbbmd5_t *msgRx = (const msg_rbbmd5_t*) msg;
 
@@ -299,7 +299,7 @@ int32_t SCMI_BbmRtcTimeSet(uint32_t channel, uint32_t rtcId, uint32_t flags,
             uint32_t flags;
             scmi_rtc_time_t val;
         } msg_tbbmd6_t;
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         msg_tbbmd6_t *msgTx = (msg_tbbmd6_t*) msg;
 
@@ -360,7 +360,7 @@ int32_t SCMI_BbmRtcTimeGet(uint32_t channel, uint32_t rtcId, uint32_t flags,
             uint32_t rtcId;
             uint32_t flags;
         } msg_tbbmd7_t;
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         msg_tbbmd7_t *msgTx = (msg_tbbmd7_t*) msg;
 
@@ -382,7 +382,7 @@ int32_t SCMI_BbmRtcTimeGet(uint32_t channel, uint32_t rtcId, uint32_t flags,
     /* Copy out if no error */
     if (status == SCMI_ERR_SUCCESS)
     {
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         const msg_rbbmd7_t *msgRx = (const msg_rbbmd7_t*) msg;
 
@@ -427,7 +427,7 @@ int32_t SCMI_BbmRtcAlarmSet(uint32_t channel, uint32_t rtcId,
             uint32_t flags;
             scmi_rtc_time_t val;
         } msg_tbbmd8_t;
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         msg_tbbmd8_t *msgTx = (msg_tbbmd8_t*) msg;
 
@@ -493,7 +493,7 @@ int32_t SCMI_BbmButtonGet(uint32_t channel, uint32_t *buttonState)
     /* Copy out if no error */
     if (status == SCMI_ERR_SUCCESS)
     {
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         const msg_rbbmd9_t *msgRx = (const msg_rbbmd9_t*) msg;
 
@@ -536,7 +536,7 @@ int32_t SCMI_BbmRtcNotify(uint32_t channel, uint32_t rtcId, uint32_t flags)
             uint32_t rtcId;
             uint32_t flags;
         } msg_tbbmd10_t;
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         msg_tbbmd10_t *msgTx = (msg_tbbmd10_t*) msg;
 
@@ -586,7 +586,7 @@ int32_t SCMI_BbmButtonNotify(uint32_t channel, uint32_t flags)
             uint32_t header;
             uint32_t flags;
         } msg_tbbmd11_t;
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         msg_tbbmd11_t *msgTx = (msg_tbbmd11_t*) msg;
 
@@ -643,7 +643,7 @@ int32_t SCMI_BbmRtcState(uint32_t channel, uint32_t rtcId, uint32_t *state)
             uint32_t header;
             uint32_t rtcId;
         } msg_tbbmd12_t;
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         msg_tbbmd12_t *msgTx = (msg_tbbmd12_t*) msg;
 
@@ -664,7 +664,7 @@ int32_t SCMI_BbmRtcState(uint32_t channel, uint32_t rtcId, uint32_t *state)
     /* Copy out if no error */
     if (status == SCMI_ERR_SUCCESS)
     {
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         const msg_rbbmd12_t *msgRx = (const msg_rbbmd12_t*) msg;
 
@@ -715,7 +715,7 @@ int32_t SCMI_BbmRtcEvent(uint32_t channel, uint32_t *flags)
             uint32_t header;
             uint32_t flags;
         } msg_rbbmed32_t;
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         const msg_rbbmed32_t *msgRx = (const msg_rbbmed32_t*) msg;
 
@@ -770,7 +770,7 @@ int32_t SCMI_BbmButtonEvent(uint32_t channel, uint32_t *flags)
             uint32_t header;
             uint32_t flags;
         } msg_rbbmed33_t;
-        /* Pointer coversion required from comm buffer */
+        /* Pointer conversion required from comm buffer */
         /* coverity[misra_c_2012_rule_11_5_violation] */
         const msg_rbbmed33_t *msgRx = (const msg_rbbmed33_t*) msg;
 

@@ -758,7 +758,7 @@ int32_t DEV_SM_ClockParentDescribe(uint32_t clockId, uint32_t sel,
                     {
                         /* Query specified parent */
                         /*
-                         * The funtion parameters are already validated
+                         * The function parameters are already validated
                          * against the max values, so this condition will
                          * never hit
                          */

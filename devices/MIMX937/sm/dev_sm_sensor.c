@@ -149,7 +149,7 @@ int32_t DEV_SM_SensorConfigStart(uint32_t sensorId, bool secAccess)
             12700   /* 11 - Automotive -40C to 125C */
         };
 
-        /* Get default confg */
+        /* Get default config */
         TMPSNS_GetDefaultConfig(&config);
 
         /* Config for periodic one-shot */

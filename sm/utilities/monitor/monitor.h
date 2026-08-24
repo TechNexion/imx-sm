@@ -233,12 +233,12 @@ int32_t MONITOR_ConvI64(const char *str, int64_t *val);
 string MONITOR_Key2Str(uint32_t key, const monitor_key_pair_t *pair);
 
 /*!
- * Enter criticial section.
+ * Enter critical section.
  */
 void MONITOR_EnterCS(void);
 
 /*!
- * Exit criticial section.
+ * Exit critical section.
  */
 void MONITOR_ExitCS(void);
 

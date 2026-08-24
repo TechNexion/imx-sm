@@ -385,7 +385,7 @@ sub load_file
 			{
 				$copyright = $_;
 
-			    # Replace hashs
+			    # Replace hashes
                 $copyright =~ s/^# /## /;
 			    $copyright =~ s/#/*/g;
 			}

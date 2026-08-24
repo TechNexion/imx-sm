@@ -113,7 +113,7 @@
 #define BOARD_BOOT_LEVEL  DEV_SM_PERF_LVL_LOW  /* Boot perf low */
 #endif
 
-/* Timeing macros */
+/* Timing macros */
 #define TIME_START(X)   (X) = DEV_SM_Usec64Get()
 #define TIME_ADD(X, Y)  (Y) += (DEV_SM_Usec64Get() - (X))
 

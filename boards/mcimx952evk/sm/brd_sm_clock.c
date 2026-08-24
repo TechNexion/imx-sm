@@ -277,7 +277,7 @@ static uint64_t BRD_SM_SourceCalcVcoRate(uint64_t clockRate)
 
     if (clockRate < 9882353UL)
     {
-        /*  Set to PLL mimimum output:
+        /*  Set to PLL minimum output:
          *  2520000000 Hz / 255 = 9882353 Hz
          */
         pllVcoRate = 25200000UL;

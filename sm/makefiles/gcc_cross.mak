@@ -114,7 +114,7 @@ FLAGS += ${WARNS}
 # -MMD = generate dependency files for non-system headers
 #
 # OPTIMIZATION 
-# -O3 = optimzation level
+# -O3 = optimization level
 # -ffunction-sections = place each function in its own section (allows removal during link phase using --gc-sections)
 # -fdata-sections = place each data item in its own section (allows removal during link phase using --gc-sections)
 #

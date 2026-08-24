@@ -248,7 +248,7 @@ int32_t SMT_Tx(uint32_t smtChannel, uint32_t len, bool callee,
                 /* coverity[misra_c_2012_rule_18_1_violation] */
                 /* coverity[callee_ptr_arith] */
                 buf->impCrc = CRC_Xor((const uint32_t*) &buf->header,
-                    len / 4U);
+                    (len + 3U) / 4U);
                 break;
             case SMT_CRC_CRC32:
                 buf->impCrc = CRC_Crc32((const uint8_t*) &buf->header,
@@ -333,16 +333,17 @@ int32_t SMT_Rx(uint32_t smtChannel, uint32_t *len, bool callee)
         switch (impStatus)
         {
             case SMT_CRC_XOR:
-                /* Pointer coversion required from comm buffer */
+                /* Pointer conversion required from comm buffer */
                 /* coverity[misra_c_2012_rule_11_5_violation] */
                 if (buf->impCrc != CRC_Xor((const uint32_t*) msgRx,
-                    *len / 4U))
+                    /* coverity[cert_int30_c_violation] */
+                    (*len + 3U) / 4U))
                 {
                     status = SMT_ERR_CRC_ERROR;
                 }
                 break;
             case SMT_CRC_CRC32:
-                /* Pointer coversion required from comm buffer */
+                /* Pointer conversion required from comm buffer */
                 /* coverity[misra_c_2012_rule_11_5_violation] */
                 if (buf->impCrc != CRC_Crc32((const uint8_t*) msgRx, *len))
                 {
@@ -350,7 +351,7 @@ int32_t SMT_Rx(uint32_t smtChannel, uint32_t *len, bool callee)
                 }
                 break;
             case SMT_CRC_J1850:
-                /* Pointer coversion required from comm buffer */
+                /* Pointer conversion required from comm buffer */
                 /* coverity[misra_c_2012_rule_11_5_violation] */
                 if (buf->impCrc != CRC_J1850((const uint8_t*) msgRx, *len))
                 {
@@ -398,7 +399,7 @@ static smt_buf_t *SMT_SmaGet(uint32_t smtChannel)
         rtn = (smt_buf_t*) sma;
 #else
         /* Set return */
-        /* Pointer coversion from OEI buffer */
+        /* Pointer conversion from OEI buffer */
         /* coverity[misra_c_2012_rule_11_3_violation] */
         rtn = (smt_buf_t*) MB_LOOPBACK_SmaGet(inst, db);
 #endif
