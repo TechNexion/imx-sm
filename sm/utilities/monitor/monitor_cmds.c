@@ -2332,6 +2332,13 @@ static int32_t MONITOR_CmdSensor(int32_t argc, const char * const argv[],
                                     sensorNameAddr, sensorModes[1],
                                     sensorWhole32, sensorFrac32);
                             }
+                            else
+                            {
+                                /* Print error */
+                                printf("%03u: %*s = %s, err = %d\n", sensor,
+                                    -wName, sensorNameAddr, sensorModes[1],
+                                    status);
+                            }
                         }
                         else
                         {
