@@ -1854,6 +1854,18 @@ static int32_t MONITOR_CmdClock(int32_t argc, const char * const argv[],
                         newArgc = argc - 1;
                         startClk = num;
                         stopClk = num;
+
+                        if (newArgc > 0)
+                        {
+                            if (MONITOR_NameToId(argv[firstArgv], &num,
+                                LMM_ClockNameGet, SM_NUM_CLOCK)
+                                == SM_ERR_SUCCESS)
+                            {
+                                firstArgv++;
+                                newArgc--;
+                                stopClk = num;
+                            }
+                        }
                     }
                 }
 
