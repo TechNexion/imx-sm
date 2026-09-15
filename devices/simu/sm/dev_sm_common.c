@@ -154,6 +154,8 @@ uint64_t DEV_SM_Usec64Get(void)
 {
     struct timeval tv = { 0 };
     int64_t tm = 0LL;
+    static int64_t tm0 = 0LL;
+    static bool firstTime = true;
 
     /* Get time */
     (void) gettimeofday(&tv, NULL);
@@ -161,12 +163,27 @@ uint64_t DEV_SM_Usec64Get(void)
     /* Convert to microseconds */
     tm = (tv.tv_sec * 1000000LL) + tv.tv_usec;
 
-    /* Check for signed bit of the tm */
+    /* First time? */
+    if (firstTime)
+    {
+        tm0 = tm;
+        tm = 0LL;
+        firstTime = false;
+    }
+    else
+    {
+        /* Adjust to first time */
+        /* coverity[cert_int32_c_violation] */
+        tm -= tm0;
+    }
+
+    /* Check for signed bit of tm */
     if (!CHECK_I64_POSITIVE(tm))
     {
         tm = 0LL;
     }
 
+    /* Return time */
     return (uint64_t) tm;
 }
 

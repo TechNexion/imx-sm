@@ -155,6 +155,7 @@ static int32_t MONITOR_CmdCustom(int32_t argc, const char * const argv[]);
 static int32_t MONITOR_CmdTest(int32_t argc, const char * const argv[]);
 static int32_t MONITOR_CmdDelay(int32_t argc, const char * const argv[]);
 static int32_t MONITOR_CmdDdr(int32_t argc, const char * const argv[]);
+static int32_t MONITOR_CmdUptime(int32_t argc, const char * const argv[]);
 
 static void MONITOR_DumpLongHex(string str, uint32_t *ptr, uint32_t cnt);
 
@@ -238,7 +239,8 @@ int32_t MONITOR_Dispatch(char *line)
         "ddr",
         "gcov",
         "sfuse.r",
-        "sfuse.w"
+        "sfuse.w",
+        "uptime"
     };
 
     /* Parse Line */
@@ -455,6 +457,9 @@ int32_t MONITOR_Dispatch(char *line)
                 break;
             case 64:  /* sfuse.w */
                 status = MONITOR_CmdFuse(argc - 1, &argv[1], WRITE, true);
+                break;
+            case 65:  /* uptime */
+                status = MONITOR_CmdUptime(argc - 1, &argv[1]);
                 break;
             default:
                 status = SM_ERR_NOT_FOUND;
@@ -4137,6 +4142,47 @@ static int32_t MONITOR_CmdDdr(int32_t argc, const char * const argv[])
 
         /* Next region */
         ddrRgdId++;
+    }
+
+    /* Return status */
+    return status;
+}
+
+/*--------------------------------------------------------------------------*/
+/* DDR command                                                              */
+/*--------------------------------------------------------------------------*/
+static int32_t MONITOR_CmdUptime(int32_t argc, const char * const argv[])
+{
+    int32_t status = SM_ERR_SUCCESS;
+    uint64_t uptime;
+    uint64_t seconds;
+    uint64_t uSeconds;
+
+    /* Get system time */
+    uptime = DEV_SM_Usec64Get();
+
+    /* Convert to seconds / fractional seconds */
+    seconds = uptime / 1000000ULL;
+    uSeconds = uptime % 1000000ULL;
+
+    /* Check if too big to print */
+    if (seconds <= ((uint64_t) UINT32_MAX))
+    {
+        uint32_t seconds32;
+        uint32_t uSeconds32;
+
+        /* Create 32-bit versions */
+        seconds32 = (uint32_t) seconds;
+
+        /* Can't overflow as max 1M uS in a sec */
+        uSeconds32 = (uint32_t) uSeconds;
+
+        /* Print uptime */
+        printf("%u.%06u seconds\n", seconds32, uSeconds32);
+    }
+    else
+    {
+        printf(">4G\n");
     }
 
     /* Return status */
