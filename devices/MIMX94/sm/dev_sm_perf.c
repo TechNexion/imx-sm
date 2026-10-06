@@ -230,7 +230,7 @@ static dev_sm_perf_desc_t const s_perfDescM33[DEV_SM_NUM_PERF_LVL_SOC] =
 };
 
 /* Setpoint clock root configuration for M33_S */
-/* TODO: LOW and ODV max rates are not achievable with parent as SYS_PLL PFD */
+/* LOW and ODV max rates are not achievable with parent as SYS_PLL PFD */
 static dev_sm_perf_root_cfg_t const s_perfRootCfgM33S[DEV_SM_NUM_PERF_LVL_SOC] =
 {
     [DEV_SM_PERF_LVL_PRK] =

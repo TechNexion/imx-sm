@@ -1098,7 +1098,8 @@ static int32_t VoltageResetAgentConfig(uint32_t lmId, uint32_t agentId,
         }
     }
 
-    /* TODO: reset voltage level */
+    /* Note voltage levels are not reset. Would require reading all
+       voltages from the PMIC at boot which would take too long. */
 
     /* Return status */
     return status;
