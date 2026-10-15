@@ -142,6 +142,10 @@ int32_t DEV_SM_FaultComplete(dev_sm_rst_rec_t resetRec)
 int32_t DEV_SM_FaultGet(uint32_t faultId, bool *state)
 {
     int32_t status = SM_ERR_SUCCESS;
+
+    /* Default to not asserted */
+    *state = false;
+
 #ifdef DEVICE_HAS_FCCU
     eMcem_FaultContainerType errorContainer = { 0 };
 
@@ -157,9 +161,6 @@ int32_t DEV_SM_FaultGet(uint32_t faultId, bool *state)
             U32_U16(faultId)) != 0U);
     }
 #endif
-
-    /* Not asserted */
-    *state = false;
 
     /* Return status */
     return status;
