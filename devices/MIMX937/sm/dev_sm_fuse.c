@@ -76,6 +76,7 @@ static dev_sm_fuse_map_t s_fuseMap[DEV_SM_NUM_FUSE] =
     [DEV_SM_FUSE_DCSS_DISABLE]       = {598U,   1U},
     [DEV_SM_FUSE_ISP_DISABLE]        = {605U,   1U},
     [DEV_SM_FUSE_PCIE1_DISABLE]      = {614U,   1U},
+    [DEV_SM_FUSE_DRAM_WIDTH]         = {622U,   1U},
     [DEV_SM_FUSE_GPU3D_DISABLE]      = {625U,   1U},
     [DEV_SM_FUSE_VPU_DISABLE]        = {626U,   1U},
     [DEV_SM_FUSE_TSENSOR0_TRIM1]     = {1216U,  32U},

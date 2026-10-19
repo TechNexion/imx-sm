@@ -107,17 +107,20 @@ int32_t DEV_SM_SiInfoGet(uint32_t *deviceId, uint32_t *siRev,
         if (tmpMinor >= MINOR_BASE(1U))
         {
             uint32_t mktSeg = 0U;
+            uint32_t dramWidth = 0U;
             uint32_t speedGrade = 0U;
             const char *pkgLtr = DEV_SM_PN_LTR_PKG;
             const char *segLtr = DEV_SM_PN_LTR_SEG;
             const char *coreLtr = DEV_SM_PN_LTR_CORE;
             const char *tempLtr = DEV_SM_LTR_MKT;
+            const char *dramWdLtr = DEV_SM_LTR_DRAM_WD;
             const char *revLtr = LTR_REV;
             const char *decLtr = LTR_DEC;
             const char *sgLtr = LTR_SG;
 
             /* Get data */
             mktSeg = DEV_SM_FuseGet(DEV_SM_FUSE_MARKET_SEGMENT);
+            dramWidth = DEV_SM_FuseGet(DEV_SM_FUSE_DRAM_WIDTH);
             speedGrade = DEV_SM_FuseSpeedGet();
 
             tmpMinor -= MINOR_BASE(1U);
@@ -134,6 +137,7 @@ int32_t DEV_SM_SiInfoGet(uint32_t *deviceId, uint32_t *siRev,
             /* Update PN name */
             uint32_t rev = (newBase * 2U) + newMetal;
             s_pnName[8] = STR_LU(tempLtr, mktSeg, DEV_SM_LTR_MKT);
+            s_pnName[12] = STR_LU(dramWdLtr, dramWidth, DEV_SM_LTR_DRAM_WD);
             s_pnName[13] = STR_LU(revLtr, rev, LTR_REV);
 
             /* Update PN package/seg/cores */
