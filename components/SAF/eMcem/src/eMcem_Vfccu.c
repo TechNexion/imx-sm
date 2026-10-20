@@ -319,7 +319,6 @@ static boolean eMcem_Vfccu_SWRecovery( eMcem_FaultType nFaultId, uint32 u32RegVa
 *
 * @return     Std_ReturnType
 * @retval           EMCEM_E_OK      Faults were cleared successfully
-* @retval           EMCEM_E_NOT_OK  Faults were not cleared
 *
 */
 Std_ReturnType eMcem_Vfccu_ClearCVfccuFaults( eMcem_FaultType nFaultId, uint32 u32RegVal )
@@ -328,6 +327,8 @@ Std_ReturnType eMcem_Vfccu_ClearCVfccuFaults( eMcem_FaultType nFaultId, uint32 u
     boolean bClearFault;
     uint8 u8RegIdx = (uint8)(nFaultId / EMCEM_REG_SIZE);
     uint8 u8BitIdx = (uint8)(nFaultId % EMCEM_REG_SIZE);
+    /* Get bit position mask */
+    uint32 u32BitMask = (uint32)(u32RegVal << u8BitIdx);
 
     /* Check if fault is SW recoverable */
     bClearFault = eMcem_Vfccu_SWRecovery( nFaultId, u32RegVal );
@@ -335,10 +336,10 @@ Std_ReturnType eMcem_Vfccu_ClearCVfccuFaults( eMcem_FaultType nFaultId, uint32 u
 
     if( (boolean)TRUE == bClearFault )
     {
-        /* Check if any fault was detected in fault handler */
-        if( 0UL < AON_VFCCU.FHSRVDS0.B.AGGFLTS )
+        /* Check if any fault was detected in fault handler and fault is enabled */
+        if( (0UL < AON_VFCCU.FHSRVDS0.B.AGGFLTS) && (AON_VFCCU.FHFLTENC[u8RegIdx].R & u32BitMask) )
         {
-            AON_VFCCU.FHFLTS[u8RegIdx].R |= ( u32RegVal << u8BitIdx );
+            AON_VFCCU.FHFLTS[u8RegIdx].R |= u32BitMask;
         }
         else
         {
@@ -349,16 +350,6 @@ Std_ReturnType eMcem_Vfccu_ClearCVfccuFaults( eMcem_FaultType nFaultId, uint32 u
     {
         /* no access to CVFCCU, this will trigger IPC communication, but do it once loop is done,
          * to avoid unnecessary IPC calls to SysMan - do nothing */
-    }
-
-    /* Report EMCEM_E_NOT_OK when not all fault were cleared */
-    if( 0UL != ( AON_VFCCU.FHFLTS[u8RegIdx].R & ( u32RegVal << u8BitIdx ) ) )
-    {
-        nReturnValue = EMCEM_E_NOT_OK;
-    }
-    else
-    {
-        /* report EMCEM_E_OK, which is set as default - do nothing */
     }
 
     return nReturnValue;
