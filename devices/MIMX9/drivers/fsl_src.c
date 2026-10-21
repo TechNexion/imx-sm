@@ -452,6 +452,37 @@ static bool SRC_MixPowerUpCompleted(uint32_t srcMixIdx)
 }
 
 /*--------------------------------------------------------------------------*/
+/* Check if ELE power down acknowedge is complete.                          */
+/*--------------------------------------------------------------------------*/
+static bool SRC_MixElePowerDownCompleted(uint32_t srcMixIdx)
+{
+    bool rc = false;
+
+    if (srcMixIdx < PWR_NUM_MIX_SLICE)
+    {
+        uint32_t statMask;
+        uint32_t statVal;
+        if ((g_pwrMixMgmtInfo[srcMixIdx].flags & PWR_MIX_FLAG_SWITCHABLE) != 0U)
+        {
+            statMask = SRC_XSPR_FUNC_STAT_SSAR_STAT_MASK;
+            statVal = SRC_XSPR_FUNC_STAT_SSAR_STAT(1U);
+            const src_mix_slice_t *srcMix = s_srcMixPtrs[srcMixIdx];
+
+            if ((srcMix->FUNC_STAT & statMask) == statVal)
+            {
+                rc = true;
+            }
+        }
+	else
+	{
+            rc = true;
+	}
+    }
+
+    return rc;
+}
+
+/*--------------------------------------------------------------------------*/
 /* Poll until MIX slice powered down completed or timeout reached           */
 /*--------------------------------------------------------------------------*/
 static bool SRC_MixPowerDownPoll(uint32_t srcMixIdx, uint32_t timeoutUsec)
@@ -461,6 +492,12 @@ static bool SRC_MixPowerDownPoll(uint32_t srcMixIdx, uint32_t timeoutUsec)
     if (srcMixIdx < PWR_NUM_MIX_SLICE)
     {
         uint32_t pollUsec = 0U;
+
+        /* Wait for ELE power down acknowledge */
+        while (!SRC_MixElePowerDownCompleted(srcMixIdx))
+        {
+            ; /* Intentional empty while */
+        }
 
         rc = SRC_MixPowerDownCompleted(srcMixIdx);
 
