@@ -44,11 +44,11 @@ extern "C" {
 #include "sBase_MemMap.h"
 
 /**
- * @brief This handle the spurious interrupt occurence
+ * @brief This handle the spurious interrupt occurrence
  */
 void sBase_SpuriousIRQHandler(void)
 {
-    /* User code to notify about spurious interrupt occurence */
+    /* User code to notify about spurious interrupt occurrence */
 }
 
 #define SBASE_STOP_SEC_CODE

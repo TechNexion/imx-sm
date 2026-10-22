@@ -136,7 +136,7 @@ typedef enum
     EMCEM_FP_VALIDATE_FAULT_ID_RANGE, /*!< Validate fault id - range */
     EMCEM_FP_VALIDATE_FAULT_ID_RESERVE, /*!< Validate fault id - reserve */
     EMCEM_FP_CHECK_STATE, /*!< Check eMCEM driver state */
-    EMCEM_FP_VFCCU_INIT_CVFCCU, /*!< Initiliaze the C_VFCCU */
+    EMCEM_FP_VFCCU_INIT_CVFCCU, /*!< Initialize the C_VFCCU */
     EMCEM_FP_EIM_INJECT_FAULT, /*!< Inject fault in EIM channel */
     EMCEM_FP_SRAMCTL_INJECT_FAULT, /*!< Inject fault in SRAMCTL channel */
     EMCEM_FP_DDRC_INJECT_FAULT, /*!< Inject fault in DDRC channel */

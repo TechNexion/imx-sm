@@ -244,7 +244,7 @@ Std_ReturnType eMcem_Sramc_SetupInjectionChannel( eMcem_FaultType nChannelId, ui
     /* Get SRAMC instance base address base on channel */
     volatile struct SRAMCTL_tag * const pSramc = eMcem_SramcBaseAddress[nChannelId];
 
-    /* Get SRAMC instace for given channel */
+    /* Get SRAMC instance for given channel */
     uint8 u8InstanceId = eMcem_Sramc_GetInstance( nChannelId );
 
     /* Check if SRAMC instance is owned by the EENV */
@@ -308,7 +308,7 @@ Std_ReturnType eMcem_Sramc_InjectFault( eMcem_ChannelType nChannelId )
     /* Get SRAMC base address from given channel */
     volatile struct SRAMCTL_tag *pSramc = eMcem_SramcBaseAddress[nChannelId];
 
-    /* Get SRAMC instace for given channel */
+    /* Get SRAMC instance for given channel */
     uint8 u8InstanceId = eMcem_Sramc_GetInstance( nChannelId );
 
     /* Check if SRAMC instance is owned by the EENV */
@@ -348,7 +348,7 @@ Std_ReturnType eMcem_Sramc_ClearFault( eMcem_ChannelType nChannelId )
     /* Get SRAMC base address from given channel */
     volatile struct SRAMCTL_tag *pSramc = eMcem_SramcBaseAddress[nChannelId];
 
-    /* Get SRAMC instace for given channel */
+    /* Get SRAMC instance for given channel */
     uint8 u8InstanceId = eMcem_Sramc_GetInstance( nChannelId );
 
     /* Check if SRAMC instance is owned by the EENV */
@@ -389,7 +389,7 @@ Std_ReturnType eMcem_Sramc_GetErrorInfo( eMcem_ChannelType nChannelId, eMcem_Mem
     /* Get SRAMC instance from given channel */
     volatile struct SRAMCTL_tag *pSramc = eMcem_SramcBaseAddress[nChannelId];
 
-    /* Get SRAMC instace for given channel */
+    /* Get SRAMC instance for given channel */
     uint8 u8InstanceId = eMcem_Sramc_GetInstance( nChannelId );
 
     /* Check if multi bit error occurred */
@@ -454,7 +454,7 @@ uint8 eMcem_Sramc_GetCorrErrCnt( eMcem_ChannelType nChannelId )
     /* Get SRAMC instance from given channel */
     const volatile struct SRAMCTL_tag *pSramc = eMcem_SramcBaseAddress[nChannelId];
 
-    /* Get SRAMC instace for given channel */
+    /* Get SRAMC instance for given channel */
     uint8 u8InstanceId = eMcem_Sramc_GetInstance( nChannelId );
 
     /* Check if Instance is controlled by this EENV */
@@ -487,7 +487,7 @@ void eMcem_Sramc_ClrCorrErrCnt( eMcem_ChannelType nChannelId )
     /* Get SRAMC instance from given channel */
     volatile struct SRAMCTL_tag *pSramc = eMcem_SramcBaseAddress[nChannelId];
 
-    /* Get SRAMC instace for given channel */
+    /* Get SRAMC instance for given channel */
     uint8 u8InstanceId = eMcem_Sramc_GetInstance( nChannelId );
 
     /* Check if Instance is controlled by this EENV */

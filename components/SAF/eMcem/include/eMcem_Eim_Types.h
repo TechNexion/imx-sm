@@ -36,7 +36,7 @@ extern "C"{
 * This is not a violation since all header files are protected against multiple inclusions.
 *
 * @section eMcem_Eim_Types_h_REF_0811
-* Violates MISRA 2012 Advisory Rule 8.11, Array size is platform-specific hence it's only sepcified
+* Violates MISRA 2012 Advisory Rule 8.11, Array size is platform-specific hence it's only specified
 * in the definition of the array.
 *
 */

@@ -151,7 +151,7 @@ static uint32 eMcem_Ddrc_GetErrAddr( eMcem_ChannelType nChannelId )
     /* System address to be returned */
     uint32 u32SysAddr = 0UL;
 
-    /* Get DDRC instace for given channel */
+    /* Get DDRC instance for given channel */
     uint8 u8InstanceId = eMcem_Ddrc_GetInstance( nChannelId );
 
     /* Get DDRC instance base address */
@@ -173,7 +173,7 @@ static uint8 eMcem_Ddrc_GetErrSyndrome( eMcem_ChannelType nChannelId )
 {
     uint8 u8Syndrome = 0U;
 
-    /* Get DDRC instace for given channel */
+    /* Get DDRC instance for given channel */
     uint8 u8InstanceId = eMcem_Ddrc_GetInstance( nChannelId );
 
     /* Get DDRC instance base address */
@@ -265,7 +265,7 @@ Std_ReturnType eMcem_Ddrc_GetErrorInfo( eMcem_ChannelType nChannelId, eMcem_MemE
 {
     Std_ReturnType nReturnValue = (Std_ReturnType)E_OK;
 
-    /* Get DDRC instace for given channel */
+    /* Get DDRC instance for given channel */
     uint8 u8InstanceId = eMcem_Ddrc_GetInstance( nChannelId );
 
     /* Get DDRC instance base address */
@@ -345,7 +345,7 @@ uint16 eMcem_Ddrc_GetCorrErrCnt( eMcem_ChannelType nChannelId )
 {
     uint16 u16ErrorCount = 0U;
 
-    /* Get DDRC instace for given channel */
+    /* Get DDRC instance for given channel */
     uint8 u8InstanceId = eMcem_Ddrc_GetInstance( nChannelId );
 
     /* Get DDRC instance base address */
@@ -381,7 +381,7 @@ uint16 eMcem_Ddrc_GetCorrErrCnt( eMcem_ChannelType nChannelId )
 */
 void eMcem_Ddrc_ClrCorrErrCnt( eMcem_ChannelType nChannelId )
 {
-    /* Get DDRC instace for given channel */
+    /* Get DDRC instance for given channel */
     uint8 u8InstanceId = eMcem_Ddrc_GetInstance( nChannelId );
 
     /* Get DDRC instance base address */
@@ -455,7 +455,7 @@ Std_ReturnType eMcem_Ddrc_SetupInjectionChannel( eMcem_FaultType nChannelId, uin
     /* Initialize injection word descriptor */
     eMcem_Ddrc_ChannelCfgType channelCfg = { 0 };
 
-    /* Get DDRC instace for given channel */
+    /* Get DDRC instance for given channel */
     uint8 u8InstanceId = eMcem_Ddrc_GetInstance( nChannelId );
 
     /* Get DDRC instance base address */
@@ -514,7 +514,7 @@ Std_ReturnType eMcem_Ddrc_InjectFault( eMcem_FaultType nChannelId )
 {
     Std_ReturnType nReturnValue = (Std_ReturnType)E_NOT_OK;
 
-    /* Get DDRC instace for given channel */
+    /* Get DDRC instance for given channel */
     uint8 u8InstanceId = eMcem_Ddrc_GetInstance( nChannelId );
 
     /* Get DDRC instance base address */
@@ -572,7 +572,7 @@ Std_ReturnType eMcem_Ddrc_ClearFault( eMcem_FaultType nChannelId )
 {
     Std_ReturnType nReturnValue = (Std_ReturnType)E_NOT_OK;
 
-    /* Get DDRC instace for given channel */
+    /* Get DDRC instance for given channel */
     uint8 u8InstanceId = eMcem_Ddrc_GetInstance( nChannelId );
 
     /* Get DDRC instance base address */
