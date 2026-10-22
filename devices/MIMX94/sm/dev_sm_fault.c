@@ -148,7 +148,7 @@ int32_t DEV_SM_FaultGet(uint32_t faultId, bool *state)
     eMcem_FaultContainerType errorContainer = { 0 };
 
     /* Get fault errors */
-    if (eMcem_GetErrorsStatus(&errorContainer) != (Std_ReturnType) E_OK)
+    if (eMcem_GetErrors(&errorContainer) == (Std_ReturnType) E_NOT_OK)
     {
         status = SM_ERR_HARDWARE_ERROR;
     }
