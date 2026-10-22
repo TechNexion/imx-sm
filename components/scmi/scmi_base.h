@@ -422,7 +422,16 @@ int32_t SCMI_BaseSetDevicePermissions(uint32_t channel, uint32_t agentId,
  * A caller can discover if this function is implemented by calling the
  * SCMI_BaseProtocolMessageAttributes() function and passing the messageId of
  * this function. If the function is implemented,
- * SCMI_BaseProtocolMessageAttributes() returns SCMI_ERR_SUCCESS. See section
+ * SCMI_BaseProtocolMessageAttributes() returns SCMI_ERR_SUCCESS.
+ *
+ * Note an agent calling to reset itself will get an SCMI_ERR_PROTOCOL
+ * response. This is because the communication channel is reset during the
+ * middle of the message exchange. After such a reset, the caller must
+ * reinitialize the message sequence numbers to 0 using SCMI_SequenceRestore().
+ * It must then reinitialize the communication hardware (e.g. MU) as that is
+ * also reset. It must then reinitialize all SCMI parameters such as clocking
+ * and power states. These must be done in this order and must be done before
+ * using any peripherals dependent on SCMI settings (e.g. UART). See section
  * 4.2.2.13 BASE_RESET_AGENT_CONFIGURATION in the [SCMI Spec](@ref DOCS).
  *
  * Access macros:
@@ -435,6 +444,8 @@ int32_t SCMI_BaseSetDevicePermissions(uint32_t channel, uint32_t agentId,
  * - ::SCMI_ERR_NOT_FOUND: if \a agentId does not point to a valid agent.
  * - ::SCMI_ERR_DENIED: if the calling agent is not allowed to set the reset
  *   the agent specified by \a agentId.
+ * - ::SCMI_ERR_PROTOCOL_ERROR: always returned if the calling agent is
+ *   resetting itself.
  */
 int32_t SCMI_BaseResetAgentConfiguration(uint32_t channel, uint32_t agentId,
     uint32_t flags);

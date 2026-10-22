@@ -1033,6 +1033,10 @@ static int32_t BaseResetAgentConfig(uint32_t lmId, uint32_t agentId,
 {
     int32_t status;
 
+    /* Note see SCMI_BaseResetAgentConfiguration() for information on how
+     * this function behaves if an agent calls to reset itself
+     */
+
 #if SM_NUM_DEVICE > 0
     /* Reset device permissions */
     if (permissionsReset)
