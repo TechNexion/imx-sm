@@ -368,16 +368,16 @@ static dev_sm_perf_desc_t const s_perfDescM7[DEV_SM_NUM_PERF_LVL_SOC] =
     }
 };
 
-/* Setpoint clock root configuration for DRAM (LPDDR5) */
-static dev_sm_perf_root_cfg_t const s_perfRootCfgDramLp5 =
+/* Setpoint clock root configuration for DRAM */
+static dev_sm_perf_root_cfg_t const s_perfRootCfgDram =
 {
     .parent = DEV_SM_CLK_OSC24M,            /* root parent */
     .rootDiv = 1U,                          /* root divider */
 };
 
-/* Setpoint PLL configuration for DRAM (LPDDR5) */
+/* Setpoint PLL configuration for DRAM (LP5 19x19 default) */
 /* coverity[misra_c_2012_rule_8_9_violation] */
-static dev_sm_perf_pll_cfg_t const s_perfPllCfgDramLp5[DEV_SM_NUM_PERF_LVL_SOC] =
+static dev_sm_perf_pll_cfg_t s_perfPllCfgDram[DEV_SM_NUM_PERF_LVL_SOC] =
 {
     [DEV_SM_PERF_LVL_LOW] =
     {
@@ -408,8 +408,8 @@ static dev_sm_perf_pll_cfg_t const s_perfPllCfgDramLp5[DEV_SM_NUM_PERF_LVL_SOC] 
     }
 };
 
-/* Setpoint descriptions for DRAM (LPDDR5) */
-static dev_sm_perf_desc_t const s_perfDescDramLp5[DEV_SM_NUM_PERF_LVL_SOC] =
+/* Setpoint descriptions for DRAM (LP5 19x19 default) */
+static dev_sm_perf_desc_t s_perfDescDram[DEV_SM_NUM_PERF_LVL_SOC] =
 {
     [DEV_SM_PERF_LVL_PRK] =
     {
@@ -419,89 +419,19 @@ static dev_sm_perf_desc_t const s_perfDescDramLp5[DEV_SM_NUM_PERF_LVL_SOC] =
     },
     [DEV_SM_PERF_LVL_LOW] =
     {
-        .value = ES_LOW_KHZ_DRAM_LP5,               /* KHz */
+        .value = ES_LOW_KHZ_DRAM_LP5_19X19,         /* KHz */
         .powerCost = 0U,                            /* mW */
         .latency = DEV_SM_PERF_LATENCY_USEC,        /* uS */
     },
     [DEV_SM_PERF_LVL_NOM] =
     {
-        .value = ES_NOM_KHZ_DRAM_LP5,               /* KHz */
+        .value = ES_NOM_KHZ_DRAM_LP5_19X19,         /* KHz */
         .powerCost = 0U,                            /* mW */
         .latency = DEV_SM_PERF_LATENCY_USEC,        /* uS */
     },
     [DEV_SM_PERF_LVL_ODV] =
     {
-        .value = ES_ODV_KHZ_DRAM_LP5,               /* KHz */
-        .powerCost = 0U,                            /* mW */
-        .latency = DEV_SM_PERF_LATENCY_USEC,        /* uS */
-    }
-};
-
-/* Setpoint clock root configuration for DRAM (LPDDR4X) */
-/* coverity[misra_c_2012_rule_8_9_violation] */
-static dev_sm_perf_root_cfg_t const s_perfRootCfgDramLp4x =
-{
-    .parent = DEV_SM_CLK_OSC24M,            /* root parent */
-    .rootDiv = 1U,                          /* root divider */
-};
-
-/* Setpoint PLL configuration for DRAM (LPDDR4X) */
-/* coverity[misra_c_2012_rule_8_9_violation] */
-static dev_sm_perf_pll_cfg_t const s_perfPllCfgDramLp4x[DEV_SM_NUM_PERF_LVL_SOC] =
-{
-    [DEV_SM_PERF_LVL_LOW] =
-    {
-        /*
-         * PLL_VCO = 24MHz * (177+3/4) = 4266MHz
-         */
-        .mfi = 177U,                            /* VCO MFI */
-        .mfn = VCO_MFD * 3U / 4U,               /* VCO MFN */
-        .odiv = 16U,                            /* ODIV */
-    },
-    [DEV_SM_PERF_LVL_NOM] =
-    {
-        /*
-         * PLL_VCO = 24MHz * (133+1/3) = 3200MHz
-         */
-        .mfi = 133U,                            /* VCO MFI */
-        .mfn = VCO_MFD / 3U,                    /* VCO MFN */
-        .odiv = 8U,                             /* ODIV */
-    },
-    [DEV_SM_PERF_LVL_ODV] =
-    {
-        /*
-         * PLL_VCO = 24MHz * (177+3/4) = 4266MHz
-         */
-        .mfi = 177U,                            /* VCO MFI */
-        .mfn = VCO_MFD * 3U / 4U,               /* VCO MFN */
-        .odiv = 8U,                             /* ODIV */
-    }
-};
-
-/* Setpoint descriptions for DRAM (LPDDR4X) */
-static dev_sm_perf_desc_t const s_perfDescDramLp4x[DEV_SM_NUM_PERF_LVL_SOC] =
-{
-    [DEV_SM_PERF_LVL_PRK] =
-    {
-        .value = ES_24000KHZ,                       /* KHz */
-        .powerCost = 0U,                            /* mW */
-        .latency = DEV_SM_PERF_LATENCY_USEC,        /* uS */
-    },
-    [DEV_SM_PERF_LVL_LOW] =
-    {
-        .value = ES_LOW_KHZ_DRAM_LP4X,              /* KHz */
-        .powerCost = 0U,                            /* mW */
-        .latency = DEV_SM_PERF_LATENCY_USEC,        /* uS */
-    },
-    [DEV_SM_PERF_LVL_NOM] =
-    {
-        .value = ES_NOM_KHZ_DRAM_LP4X,              /* KHz */
-        .powerCost = 0U,                            /* mW */
-        .latency = DEV_SM_PERF_LATENCY_USEC,        /* uS */
-    },
-    [DEV_SM_PERF_LVL_ODV] =
-    {
-        .value = ES_ODV_KHZ_DRAM_LP4X,              /* KHz */
+        .value = ES_ODV_KHZ_DRAM_LP5_19X19,         /* KHz */
         .powerCost = 0U,                            /* mW */
         .latency = DEV_SM_PERF_LATENCY_USEC,        /* uS */
     }
@@ -1172,8 +1102,8 @@ static dev_sm_perf_cfg_t const s_perfCfg[DEV_SM_NUM_PERF] =
         .rootClk = CLOCK_ROOT_DRAMALT,
         .srcMixIdx = PWR_MIX_SLICE_IDX_DDR,
         .psCfg = &s_psCfgSoc,
-        .desc = s_perfDescDramLp5,
-        .rootCfg = &s_perfRootCfgDramLp5,
+        .desc = s_perfDescDram,
+        .rootCfg = &s_perfRootCfgDram,
     },
 
     [DEV_SM_PERF_HSIO] =
@@ -1272,6 +1202,8 @@ static int32_t DEV_SM_PerfSupplyUpdate(dev_sm_perf_ps_cfg_t const *psCfg,
 static int32_t DEV_SM_PerfFreqUpdate(uint32_t domainId, uint32_t perfLevel);
 static int32_t DEV_SM_PerfCurrentUpdate(uint32_t domainId, uint32_t perfLevel);
 static uint32_t DEV_SM_PerfDramTypeGet(void);
+static uint32_t DEV_SM_PerfSocPkgTypeGet(void);
+static void DEV_SM_PerfCfgInit(void);
 static void DEV_SM_PerfEleUpdateAll(uint32_t perfLevel, bool initMode);
 static void DEV_SM_PerfEleUpdate(uint32_t domainId, uint32_t perfLevel,
     uint32_t supplyPerfLevel);
@@ -1303,6 +1235,9 @@ int32_t DEV_SM_PerfInit(uint32_t bootPerfLevel, uint32_t runPerfLevel)
 
     /* Set number of perf levels */
     s_perfNumLevels[PS_VDD_SOC] = DEV_SM_NUM_PERF_LVL_SOC;
+
+    /* Initialize dynamically assigned performance configurations */
+    DEV_SM_PerfCfgInit();
 
     /* Get power state of DDRMIX */
     uint8_t ddrPwrState = DEV_SM_POWER_STATE_OFF;
@@ -1472,22 +1407,7 @@ int32_t DEV_SM_PerfInfoGet(uint32_t domainId, dev_sm_perf_info_t *info)
             levelIdx = s_perfNumLevels[psIdx] - 1U;
         }
 
-        if (domainId == DEV_SM_PERF_DRAM)
-        {
-            if (DEV_SM_PerfDramTypeGet() == 4U)
-            {
-                info->sustainedFreq = s_perfDescDramLp4x[levelIdx].value;
-            }
-            else
-            {
-                info->sustainedFreq = s_perfDescDramLp5[levelIdx].value;
-            }
-        }
-        else
-        {
-            info->sustainedFreq = s_perfCfg[domainId].desc[levelIdx].value;
-        }
-
+        info->sustainedFreq = s_perfCfg[domainId].desc[levelIdx].value;
         info->sustainedPerfLevel = levelIdx;
     }
 
@@ -1538,21 +1458,7 @@ int32_t DEV_SM_PerfDescribe(uint32_t domainId, uint32_t levelIndex,
         }
         else
         {
-            if (domainId == DEV_SM_PERF_DRAM)
-            {
-                if (DEV_SM_PerfDramTypeGet() == 4U)
-                {
-                    *desc = s_perfDescDramLp4x[levelIndex];
-                }
-                else
-                {
-                    *desc = s_perfDescDramLp5[levelIndex];
-                }
-            }
-            else
-            {
-                *desc = s_perfCfg[domainId].desc[levelIndex];
-            }
+            *desc = s_perfCfg[domainId].desc[levelIndex];
         }
     }
 
@@ -2345,16 +2251,8 @@ static int32_t DEV_SM_PerfDramFreqUpdate(uint32_t perfLevel)
     }
     if (status == SM_ERR_SUCCESS)
     {
-        if (DEV_SM_PerfDramTypeGet() == 4U)
-        {
-            status = DEV_SM_PerfRootFreqUpdate(CLOCK_ROOT_DRAMALT,
-                &s_perfRootCfgDramLp4x);
-        }
-        else
-        {
-            status = DEV_SM_PerfRootFreqUpdate(CLOCK_ROOT_DRAMALT,
-                &s_perfRootCfgDramLp5);
-        }
+        status = DEV_SM_PerfRootFreqUpdate(CLOCK_ROOT_DRAMALT,
+            &s_perfRootCfgDram);
     }
 
     uint32_t selIdx = g_clockGprSel[CLOCK_GPR_SEL_DRAM].selIdx;
@@ -2371,16 +2269,8 @@ static int32_t DEV_SM_PerfDramFreqUpdate(uint32_t perfLevel)
     {
         if (perfLevel > DEV_SM_PERF_LVL_PRK)
         {
-            if (DEV_SM_PerfDramTypeGet() == 4U)
-            {
-                status = DEV_SM_PerfPllFreqUpdate(CLOCK_PLL_DRAM,
-                    &s_perfPllCfgDramLp4x[perfLevel]);
-            }
-            else
-            {
-                status = DEV_SM_PerfPllFreqUpdate(CLOCK_PLL_DRAM,
-                    &s_perfPllCfgDramLp5[perfLevel]);
-            }
+            status = DEV_SM_PerfPllFreqUpdate(CLOCK_PLL_DRAM,
+                &s_perfPllCfgDram[perfLevel]);
 
             if (status == SM_ERR_SUCCESS)
             {
@@ -2598,6 +2488,148 @@ static uint32_t DEV_SM_PerfDramTypeGet(void)
     }
 
     return s_perfDramType;
+}
+
+/*--------------------------------------------------------------------------*/
+/* Query SoC package type                                                   */
+/*--------------------------------------------------------------------------*/
+static uint32_t DEV_SM_PerfSocPkgTypeGet(void)
+{
+    static uint32_t s_perfPkgType = 0U;
+
+    /* Check if package type is unknown */
+    if (s_perfPkgType == 0U)
+    {
+        uint32_t partNum = DEV_SM_FuseGet(DEV_SM_FUSE_PART_NUM);
+        s_perfPkgType = DEV_SM_PN_PKG(partNum);
+    }
+
+    return s_perfPkgType;
+}
+
+/*--------------------------------------------------------------------------*/
+/* Update performance table entries based on SoC attributes                 */
+/*--------------------------------------------------------------------------*/
+static void DEV_SM_PerfCfgInit(void)
+{
+    /* Check for LPDDR4X */
+    if (DEV_SM_PerfDramTypeGet() == 4U)
+    {
+        /* Check for 15x15 package */
+        if (DEV_SM_PerfSocPkgTypeGet() == DEV_SM_PN_PKG_VT)
+        {
+            s_perfDescDram[DEV_SM_PERF_LVL_LOW].value =
+                ES_LOW_KHZ_DRAM_LP4X_15X15;
+            /*
+             * PLL_VCO = 24MHz * (177+3/4) = 4266MHz
+             * PLL_OUT = PLL_VCO / 16 = 266.625MHz
+             * 266.625MHz * 8 = 2133 MTs
+             */
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_LOW].mfi = 177U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_LOW].mfn = VCO_MFD * 3U / 4U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_LOW].odiv = 16U;
+
+            s_perfDescDram[DEV_SM_PERF_LVL_NOM].value =
+                ES_NOM_KHZ_DRAM_LP4X_15X15;
+            /*
+             * PLL_VCO = 24MHz * (133+1/3) = 3200MHz
+             * PLL_OUT = PLL_VCO / 8 = 400MHz
+             * 400MHz * 8 = 3200 MTs
+             */
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_NOM].mfi = 133U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_NOM].mfn = VCO_MFD / 3U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_NOM].odiv = 8U;
+
+            s_perfDescDram[DEV_SM_PERF_LVL_ODV].value =
+                ES_ODV_KHZ_DRAM_LP4X_15X15;
+            /*
+             * PLL_VCO = 24MHz * (166+2/3) = 4000MHz
+             * PLL_OUT = PLL_VCO / 8 = 500MHz
+             * 500MHz * 8 = 4000 MTs
+             */
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_ODV].mfi = 166U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_ODV].mfn = VCO_MFD * 2U / 3U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_ODV].odiv = 8U;
+        }
+        /* Else 19x19 package */
+        else
+        {
+            s_perfDescDram[DEV_SM_PERF_LVL_LOW].value =
+                ES_LOW_KHZ_DRAM_LP4X_19X19;
+            /*
+             * PLL_VCO = 24MHz * (111+1/8) = 2667MHz
+             * PLL_OUT = PLL_VCO / 8 = 333.375MHz
+             * 333.375MHz * 8 = 2667 MTs
+             */
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_LOW].mfi = 111U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_LOW].mfn = VCO_MFD / 8U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_LOW].odiv = 8U;
+
+            s_perfDescDram[DEV_SM_PERF_LVL_NOM].value =
+                ES_NOM_KHZ_DRAM_LP4X_19X19;
+            /*
+             * PLL_VCO = 24MHz * (155+13/24) = 3733MHz
+             * PLL_OUT = PLL_VCO / 8 = 466.625MHz
+             * 466.625MHz * 8 = 3733 MTs
+             */
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_NOM].mfi = 155U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_NOM].mfn = VCO_MFD * 13U / 24U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_NOM].odiv = 8U;
+
+            s_perfDescDram[DEV_SM_PERF_LVL_ODV].value =
+                ES_ODV_KHZ_DRAM_LP4X_19X19;
+            /*
+             * PLL_VCO = 24MHz * (133+5/16) = 3199.5MHz
+             * PLL_OUT = PLL_VCO / 6 = 533.25MHz
+             * 533.25MHz * 8 = 4266 MTs
+             */
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_ODV].mfi = 133U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_ODV].mfn = VCO_MFD * 5U / 16U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_ODV].odiv = 6U;
+        }
+    }
+    /* Else LPDDR5 */
+    else
+    {
+        /* Check for 15x15 package */
+        if (DEV_SM_PerfSocPkgTypeGet() == DEV_SM_PN_PKG_VT)
+        {
+            s_perfDescDram[DEV_SM_PERF_LVL_LOW].value =
+                ES_LOW_KHZ_DRAM_LP5_15X15;
+            /*
+             * PLL_VCO = 24MHz * (111+1/8) = 2667MHz
+             * PLL_OUT = PLL_VCO / 8 = 333.375MHz
+             * 333.375MHz * 8 = 2667 MTs
+             */
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_LOW].mfi = 111U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_LOW].mfn = VCO_MFD / 8U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_LOW].odiv = 8U;
+
+            s_perfDescDram[DEV_SM_PERF_LVL_NOM].value =
+                ES_NOM_KHZ_DRAM_LP5_15X15;
+            /*
+             * PLL_VCO = 24MHz * (155+13/24) = 3733MHz
+             * PLL_OUT = PLL_VCO / 8 = 466.625MHz
+             * 466.625MHz * 8 = 3733 MTs
+             */
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_NOM].mfi = 155U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_NOM].mfn = VCO_MFD * 13U / 24U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_NOM].odiv = 8U;
+
+            s_perfDescDram[DEV_SM_PERF_LVL_ODV].value =
+                ES_ODV_KHZ_DRAM_LP5_15X15;
+            /*
+             * PLL_VCO = 24MHz * (133+5/16) = 3199.5MHz
+             * PLL_OUT = PLL_VCO / 6 = 533.25MHz
+             * 533.25MHz * 8 = 4266 MTs
+             */
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_ODV].mfi = 133U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_ODV].mfn = VCO_MFD * 5U / 16U;
+            s_perfPllCfgDram[DEV_SM_PERF_LVL_ODV].odiv = 6U;
+        }
+
+        /* Else keep default configuration (LP5 19x19) */
+    }
 }
 
 /*--------------------------------------------------------------------------*/

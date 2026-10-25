@@ -57,9 +57,11 @@
 #define ES_250000KHZ                250000U
 #define ES_266625KHZ                266625U
 #define ES_333333KHZ                333333U
+#define ES_333375KHZ                333375U
 #define ES_360000KHZ                360000U
 #define ES_375000KHZ                375000U
 #define ES_400000KHZ                400000U
+#define ES_466625KHZ                466625U
 #define ES_466667KHZ                466667U
 #define ES_500000KHZ                500000U
 #define ES_533250KHZ                533250U
@@ -147,13 +149,21 @@
 #define ES_NOM_KHZ_A55PER           ES_333333KHZ
 #define ES_ODV_KHZ_A55PER           ES_400000KHZ
 
-#define ES_LOW_KHZ_DRAM_LP4X        ES_266625KHZ /* 2133 MT/s / 8 */
-#define ES_NOM_KHZ_DRAM_LP4X        ES_400000KHZ /* 3200 MT/s / 8 */
-#define ES_ODV_KHZ_DRAM_LP4X        ES_533250KHZ /* 4266 MT/s / 8 */
+#define ES_LOW_KHZ_DRAM_LP4X_19X19  ES_333375KHZ /* 2667 MT/s / 8 */
+#define ES_NOM_KHZ_DRAM_LP4X_19X19  ES_466625KHZ /* 3733 MT/s / 8 */
+#define ES_ODV_KHZ_DRAM_LP4X_19X19  ES_533250KHZ /* 4266 MT/s / 8 */
 
-#define ES_LOW_KHZ_DRAM_LP5         ES_375000KHZ /* 3000 MT/s / 8 */
-#define ES_NOM_KHZ_DRAM_LP5         ES_562500KHZ /* 4500 MT/s / 8 */
-#define ES_ODV_KHZ_DRAM_LP5         ES_750000KHZ /* 6000 MT/s / 8 */
+#define ES_LOW_KHZ_DRAM_LP4X_15X15  ES_266625KHZ /* 2133 MT/s / 8 */
+#define ES_NOM_KHZ_DRAM_LP4X_15X15  ES_400000KHZ /* 3200 MT/s / 8 */
+#define ES_ODV_KHZ_DRAM_LP4X_15X15  ES_500000KHZ /* 4000 MT/s / 8 */
+
+#define ES_LOW_KHZ_DRAM_LP5_19X19   ES_375000KHZ /* 3000 MT/s / 8 */
+#define ES_NOM_KHZ_DRAM_LP5_19X19   ES_562500KHZ /* 4500 MT/s / 8 */
+#define ES_ODV_KHZ_DRAM_LP5_19X19   ES_750000KHZ /* 6000 MT/s / 8 */
+
+#define ES_LOW_KHZ_DRAM_LP5_15X15   ES_333375KHZ /* 2667 MT/s / 8 */
+#define ES_NOM_KHZ_DRAM_LP5_15X15   ES_466625KHZ /* 3733 MT/s / 8 */
+#define ES_ODV_KHZ_DRAM_LP5_15X15   ES_533250KHZ /* 4266 MT/s / 8 */
 
 #define ES_LOW_KHZ_HSIO             ES_250000KHZ
 #define ES_NOM_KHZ_HSIO             ES_400000KHZ
