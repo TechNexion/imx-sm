@@ -473,10 +473,10 @@ static bool SRC_MixElePowerDownCompleted(uint32_t srcMixIdx)
                 rc = true;
             }
         }
-	else
-	{
+        else
+        {
             rc = true;
-	}
+        }
     }
 
     return rc;
