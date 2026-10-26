@@ -474,6 +474,11 @@ void TEST_ScmiFusa(void)
             printf("SCMI_FusaFaultSet(%u)\n", SM_TEST_DEFAULT_CHN);
             CHECK(SCMI_FusaFaultSet(SM_TEST_DEFAULT_CHN, faultId,
                 flag));
+            CHECK(SCMI_FusaFaultGet(SM_TEST_DEFAULT_CHN, faultId,
+                &flag));
+            /* Fault should appear asserted */
+            NECHECK((int32_t)flag, 1);
+
             /* safeType != LMM_SAFE_TYPE_SEENV */
             NECHECK(SCMI_FusaFaultSet(FUSA_LM_SAFE_TYPE_ERROR, faultId,
                 flag), SM_ERR_NOT_SUPPORTED);
@@ -495,6 +500,10 @@ void TEST_ScmiFusa(void)
             printf("SCMI_FusaFaultSet(%u)\n", SM_TEST_DEFAULT_CHN);
             CHECK(SCMI_FusaFaultSet(SM_TEST_DEFAULT_CHN, faultId,
                 flag));
+            CHECK(SCMI_FusaFaultGet(SM_TEST_DEFAULT_CHN, faultId,
+                &flag));
+            /* Fault should appear deasserted */
+            NECHECK((int32_t)flag, 0);
 
             /* Branch Coverage */
             NECHECK(SCMI_FusaFaultSet(SM_NUM_TEST_CHN, faultId,
