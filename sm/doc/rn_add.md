@@ -24,20 +24,14 @@ versions of doxygen include 1.8.17, 1.9.1, and 1.9.8.
 SCMI API Changes {#RN_ADD_API}
 ================
 
-- Added SCMI_MiscControlAttributes()
+- Macros with REMAING in the name renamed to contain REMAINING
 
 Configuration Changes {#RN_ADD_CONFIG}
 =====================
 
-- Added a lot of cfg files for i.MX937 boards
-- Added a lot of cfg files for multiple freedom boards
+- CLK_CAMCM0 removed from all i.MX937 cfg files
 
-No changes are required to customer cfg files but they **must** rebuild their config
-headers due to parameter and version changes.
-
-Optional:
-
-- Change FUSA permissions from PRIV to ALL
+Customers should also change and rebuild their headers.
 
 Board Interface Changes {#RN_ADD_BOARD}
 =======================
@@ -47,14 +41,7 @@ None
 Board Implementation Changes {#RN_ADD_BOARD_IMP}
 ============================
 
-- Added a board port for the i.MX95 15x15 LPDDR5 board
-- Added a board port for the i.MX937 freedom board
-
-Customers **must** make the following changes in their board port:
-
-- Assuming board controls, add BRD_SM_ControlAttributes() and redirect
-
 Optional, but recommended:
 
-- For i.MX94 A1, remove glitch filter support
+- Misc. spelling fixes
 

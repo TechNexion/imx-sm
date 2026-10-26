@@ -31,16 +31,8 @@ The table below lists the release information:
 Highlights {#RN_HIGH}
 ==========
 
-Added:
-
-- **Support for i.MX937**
-- Support for the i.MX937 freedom board (inc. various configurations)
-- Support for the i.MX95 freedom board (inc. various configurations)
-- Enhancements to the debug monitor
-
-Removed:
-
-- **Support for i.MX94 A0**						
+- Added enhancements to the debug monitor
+- Added new configuration examples
 
 Note these are highlights of the original release. These do not cover changes
 in subsequent patch releases.
