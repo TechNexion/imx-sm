@@ -48,6 +48,8 @@
 
 /* Local variables */
 
+bool s_faultState[DEV_SM_NUM_FAULT];
+
 /*--------------------------------------------------------------------------*/
 /* Complete fault processing                                                */
 /*--------------------------------------------------------------------------*/
@@ -61,10 +63,21 @@ int32_t DEV_SM_FaultComplete(dev_sm_rst_rec_t resetRec)
 /*--------------------------------------------------------------------------*/
 int32_t DEV_SM_FaultGet(uint32_t faultId, bool *state)
 {
-    /* Not asserted */
-    *state = false;
+    int32_t status = SM_ERR_SUCCESS;
 
-    return SM_ERR_SUCCESS;
+    /* Check fault */
+    if (faultId >= DEV_SM_NUM_FAULT)
+    {
+        status = SM_ERR_OUT_OF_RANGE;
+    }
+    else
+    {
+        /* Get state */
+        *state = s_faultState[faultId];
+    }
+
+    /* Return status */
+    return status;
 }
 
 /*--------------------------------------------------------------------------*/
@@ -81,6 +94,9 @@ int32_t DEV_SM_FaultSet(uint32_t lmId, uint32_t faultId, bool set)
     }
     else
     {
+        /* Save state */
+        s_faultState[faultId] = set;
+
         if (set)
         {
             dev_sm_rst_rec_t resetRec =
