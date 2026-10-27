@@ -50,7 +50,7 @@ These are a mix of silicon errata workarounds and recommended usage changes.
 | Key     | Summary                        | Patch | MX937<br> (A1) | MX94<br> (A1) | MX95<br> (B0) | MX95<br> (B1) | MX952<br> (A1) |
 |------------|-------------------------------|-------|---|---|---|---|---|
 | [SM-477](https://jira.sw.nxp.com/projects/SM/issues/SM-477) | Adjust latency returned for SCMI PERFORMANCE_DESCRIBE_LEVELS command |   | Y | Y | Y | Y | Y |
-| [SM-478](https://jira.sw.nxp.com/projects/SM/issues/SM-478) | Align i.MX952 DDR rates to datasheet and OEI-DDR settings |   | | | | | Y |
+| [SM-478](https://jira.sw.nxp.com/projects/SM/issues/SM-478) | Align i.MX952 DDR rates to datasheet and OEI-DDR settings [[detail]](@ref RN_DETAIL_SM_478) |   | | | | | Y |
 
 Documentation {#RN_CL_DOC}
 ------------
@@ -153,4 +153,9 @@ SM-476: Support unbounded ELE power-down handshakes {#RN_DETAIL_SM_476}
 During MIX power down operations, SM uses a 100 usec timeout waiting on the SRC power controller to complete the reset and power-down flow.  This timeout is required to ensure that MIX Q-Channel requests issued by the SRC to peripherals and the SSI cannot indefinitely block the power-down operation.  During specific ELE security operations, the 100 usec timeout may not be sufficient for the SRC-to-ELE handshake phase resulting in incomplete MIX power down operations.  This can subsequently cause an incomplete MIX power up operations resulting in MIX transaction faults.
 
 SM now splits the MIX power down into 2 phases.  The first phase is unbounded to ensure the ELE acknowledges the MIX power down request.  The second phase includes the 100usec timeout to ensure the SRC reset and power-down phase completes.
+
+SM-478: Align i.MX952 DDR rates to datasheet and OEI-DDR settings {#RN_DETAIL_SM_478}
+----------
+
+DDR rates (MT/s) and the corresponding DDR PLL configuration for i.MX952 was aligned to the latest datasheet and values programmed by OEI-DDR.  The chip package and DDR type is now used to dynamically update the SCMI performance tables for DDR.
 
