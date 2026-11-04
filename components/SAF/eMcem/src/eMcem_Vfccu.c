@@ -329,6 +329,7 @@ Std_ReturnType eMcem_Vfccu_ClearCVfccuFaults( eMcem_FaultType nFaultId, uint32 u
     uint8 u8BitIdx = (uint8)(nFaultId % EMCEM_REG_SIZE);
     /* Get bit position mask */
     uint32 u32BitMask = (uint32)(u32RegVal << u8BitIdx);
+    uint32 u32EnabledFaults;
 
     /* Check if fault is SW recoverable */
     bClearFault = eMcem_Vfccu_SWRecovery( nFaultId, u32RegVal );
@@ -336,8 +337,11 @@ Std_ReturnType eMcem_Vfccu_ClearCVfccuFaults( eMcem_FaultType nFaultId, uint32 u
 
     if( (boolean)TRUE == bClearFault )
     {
+        /* Read enabled state of the fault(s) to be cleared */
+        u32EnabledFaults = AON_VFCCU.FHFLTENC[u8RegIdx].R & u32BitMask;
+
         /* Check if any fault was detected in fault handler and fault is enabled */
-        if( (0UL < AON_VFCCU.FHSRVDS0.B.AGGFLTS) && (AON_VFCCU.FHFLTENC[u8RegIdx].R & u32BitMask) )
+        if( (0UL < AON_VFCCU.FHSRVDS0.B.AGGFLTS) && (0UL != u32EnabledFaults) )
         {
             AON_VFCCU.FHFLTS[u8RegIdx].R |= u32BitMask;
         }
