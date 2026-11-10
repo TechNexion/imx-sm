@@ -43,7 +43,6 @@
 
 #define PF09_REG_DEV_ID         0x00U
 #define PF09_REG_DEV_FAM_ID     0x01U
-#define PF09_REG_REV_ID         0x02U
 #define PF09_REG_PROG_ID1       0x03U
 #define PF09_REG_PROG_ID2       0x04U
 #define PF09_REG_SYSTEM_INT     0x05U
@@ -85,11 +84,9 @@
 #define PF09_REG_RSTB_CFG1      0x32U
 #define PF09_REG_SECURE_WR1     0x35U
 #define PF09_REG_SECURE_WR2     0x36U
-#define PF09_REG_VMON_CFG1      0x37U
 #define PF09_REG_SYS_CFG1       0x38U
 #define PF09_REG_GPO_CFG        0x39U
 #define PF09_REG_GPO_CTRL       0x3AU
-#define PF09_REG_LDO3_PWRUP     0x4AU
 #define PF09_REG_WD_CTRL1       0x4EU
 #define PF09_REG_WD_CTRL2       0x4FU
 #define PF09_REG_WD_CFG1        0x50U
@@ -137,9 +134,7 @@
 #define PF09_REG_LDO2_RUN       0x7AU
 #define PF09_REG_LDO2_STBY      0x7BU
 #define PF09_REG_LDO2_CFG2      0x7CU
-#define PF09_REG_LDO3_RUN       0x7EU
 #define PF09_REG_LDO3_STBY      0x7EU
-#define PF09_REG_LDO3_CFG2      0x7FU
 
 #define STATUS2_I_BIT           1U
 #define STATUS1_MSK             1U

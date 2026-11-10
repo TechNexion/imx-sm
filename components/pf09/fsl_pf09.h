@@ -50,6 +50,13 @@ typedef struct
  * @name PF09 regulators
  */
 /** @{ */
+#define PF09_REV_B0             0x20U  /*!< PF09 silicon rev B0 */
+#define PF09_REG_REV_ID         0x02U  /*!< Silicon revision ID */
+#define PF09_REG_VMON_CFG1      0x37U  /*!< Voltage monitor config 1 */
+#define PF09_REG_LDO3_PWRUP     0x4AU  /*!< LDO3 power-up config */
+#define PF09_REG_LDO3_RUN       0x7DU  /*!< LDO3 run voltage */
+#define PF09_REG_LDO3_CFG2      0x7FU  /*!< LDO3 config 2 */
+
 #define PF09_REG_SW1   1U  /*!< SW1 buck regulator */
 #define PF09_REG_SW2   2U  /*!< SW2 buck regulator */
 #define PF09_REG_SW3   3U  /*!< SW3 buck regulator */
