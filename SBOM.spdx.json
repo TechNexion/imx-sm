@@ -2,7 +2,7 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2026-08-25T03:39:27Z",
+    "created": "2026-11-15T12:43:00Z",
     "creators": [
       "Organization: NXP"
     ],
@@ -10,10 +10,10 @@
   },
   "name": "imx-sm-lf-6.18.54-2.2.0",
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://nxp.com/spdx/6dab6d78-d8fc-47c3-9cc5-7da3c216a9df",
+  "documentNamespace": "https://nxp.com/spdx/917eeb2b-3f95-44e0-9b97-6e61fb54a1ee",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-6dab6d78-d8fc-47c3-9cc5-7da3c216a9df",
+      "SPDXID": "SPDXRef-package-917eeb2b-3f95-44e0-9b97-6e61fb54a1ee",
       "name": "imx-sm",
       "versionInfo": "lf-6.18.54-2.2.0",
       "licenseConcluded": "BSD-3-Clause",
@@ -25,7 +25,7 @@
       "filesAnalyzed": false
     },
     {
-      "SPDXID": "SPDXRef-package-6dab6d78-d8fc-47c3-9cc5-7da3c216a9df---f872a562-49f7-464f-a9a6-2ceb45966850",
+      "SPDXID": "SPDXRef-package-f872a562-49f7-464f-a9a6-2ceb45966850",
       "name": "CMSIS_5",
       "versionInfo": "5.9.0",
       "licenseConcluded": "Apache-2.0",
@@ -42,12 +42,12 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-6dab6d78-d8fc-47c3-9cc5-7da3c216a9df"
+      "relatedSpdxElement": "SPDXRef-package-917eeb2b-3f95-44e0-9b97-6e61fb54a1ee"
     },
     {
-      "spdxElementId": "SPDXRef-package-6dab6d78-d8fc-47c3-9cc5-7da3c216a9df",
+      "spdxElementId": "SPDXRef-package-917eeb2b-3f95-44e0-9b97-6e61fb54a1ee",
       "relationshipType": "CONTAINS",
-      "relatedSpdxElement": "SPDXRef-package-6dab6d78-d8fc-47c3-9cc5-7da3c216a9df---f872a562-49f7-464f-a9a6-2ceb45966850"
+      "relatedSpdxElement": "SPDXRef-package-f872a562-49f7-464f-a9a6-2ceb45966850"
     }
   ]
 }
