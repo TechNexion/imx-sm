@@ -49,7 +49,6 @@ These are a mix of silicon errata workarounds and recommended usage changes.
 
 | Key     | Summary                        | Patch | MX937<br> (A1) | MX94<br> (A1) | MX95<br> (B0) | MX95<br> (B1) | MX952<br> (A1) |
 |------------|-------------------------------|-------|---|---|---|---|---|
-| [SM-477](https://jira.sw.nxp.com/projects/SM/issues/SM-477) | Adjust latency returned for SCMI PERFORMANCE_DESCRIBE_LEVELS command |   | Y | Y | Y | Y | Y |
 | [SM-478](https://jira.sw.nxp.com/projects/SM/issues/SM-478) | Align i.MX952 DDR rates to datasheet and OEI-DDR settings [[detail]](@ref RN_DETAIL_SM_478) |   | | | | | Y |
 
 Documentation {#RN_CL_DOC}
@@ -59,6 +58,7 @@ Documentation {#RN_CL_DOC}
 |------------|-------------------------------|-------|---|---|---|---|---|
 | [SM-449](https://jira.sw.nxp.com/projects/SM/issues/SM-449) | Add dox on behavior when an agent resets its SCMI context [[detail]](@ref RN_DETAIL_SM_449) |   | Y | Y | Y | Y | Y |
 | [SM-467](https://jira.sw.nxp.com/projects/SM/issues/SM-467) | SM 2026Q4 documentation updates |   | Y | Y | Y | Y | Y |
+| [SM-477](https://jira.sw.nxp.com/projects/SM/issues/SM-477) | Document port tuning required for ELE latency  [[detail]](@ref RN_DETAIL_SM_477) |   | Y | Y | Y | Y | Y |
 
 Details {#CL_DETAIL}
 =======
@@ -68,7 +68,7 @@ This section provides details for select changes.
 SM-436: Support TRDC with only 32-bit access {#RN_DETAIL_SM_436}
 ----------
 
-Implementation change to deal with SoC that have the TRDC on a bus that can't handle sub-32-bit accesses. No observable change for users.
+Implementation change to deal with SoCs that have the TRDC on a bus that can't handle sub-32-bit accesses. No observable change for users.
 
 SM-449: Add dox on behavior when an agent resets its SCMI context {#RN_DETAIL_SM_449}
 ----------
@@ -96,7 +96,7 @@ Misc. fixes:
 SM-459: Support monitor clock.r start/end clock specification {#RN_DETAIL_SM_459}
 ----------
 
-The debug monitor clock.r command now takes an optional range end parameters. For example, 'clock.r 5 20' will display clocks 5 through 20 inclusive.
+The debug monitor clock.r command now takes optional start and end parameters. For example, 'clock.r 5 20' will display clocks 5 through 20 inclusive.
 
 SM-460: Monitor sensor.r should show sensor errors {#RN_DETAIL_SM_460}
 ----------
@@ -153,6 +153,11 @@ SM-476: Support unbounded ELE power-down handshakes {#RN_DETAIL_SM_476}
 During MIX power down operations, SM uses a 100 usec timeout waiting on the SRC power controller to complete the reset and power-down flow.  This timeout is required to ensure that MIX Q-Channel requests issued by the SRC to peripherals and the SSI cannot indefinitely block the power-down operation.  During specific ELE security operations, the 100 usec timeout may not be sufficient for the SRC-to-ELE handshake phase resulting in incomplete MIX power down operations.  This can subsequently cause an incomplete MIX power up operations resulting in MIX transaction faults.
 
 SM now splits the MIX power down into 2 phases.  The first phase is unbounded to ensure the ELE acknowledges the MIX power down request.  The second phase includes the 100usec timeout to ensure the SRC reset and power-down phase completes.
+
+SM-477: Document port tuning required for ELE latency  {#RN_DETAIL_SM_477}
+----------
+
+See the added "Tuning Performance Domain Latency" section in the Porting Guide chapter of the SM RM.
 
 SM-478: Align i.MX952 DDR rates to datasheet and OEI-DDR settings {#RN_DETAIL_SM_478}
 ----------
