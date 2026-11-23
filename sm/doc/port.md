@@ -15,6 +15,7 @@ Section Contents
 - [Overall structure of the board code files](@ref PORT_FILES)
 - [Description of NXP reference ports](@ref PORT_NXP)
 - [Steps to create a new board port](@ref PORT_CREATE)
+- [Other Porting Considerations](@ref PORT_OTHER)
 - [Porting the client API](@ref PORT_CLIENT)
 
 Board Code Structure {#PORT_FILES}
@@ -867,6 +868,49 @@ comprehensive for complex board ports.
   common for voltages, sensors, and controls.
 
 -#  Modify the new board *sm/Makefile* to update the OBJS definition to add the new redirection file(s).
+
+
+
+Other Porting Considerations  {#PORT_OTHER}
+============================
+
+Tuning Performance Domain Latency
+---------------------------------
+
+The SCMI performance protocol supports a latency value in microseconds be returned as part of
+PERFORMANCE_DESCRIBE_LEVELS message via the SCMI_PerformanceDescribeLevels() function. This latency
+tells the calling agent the worst-case time it might take to call and transition the performance domain.
+Some agents need to know this to decide if it is okay to transition to a lower performance as they need
+to transition back fast enough to not miss deadlines. A zero value indicates unknown but Linux will then
+assume a value.
+
+In the SM, this value is defined by DEV_SM_PERF_LATENCY_USEC. It is calculated considering several
+factors:
+
+-  **Latency of Outstanding Agent Requests** - This SM target is 1ms to respond to an agent message.
+   This could be longer if ELE operations block hardware state transitions requested by the SM. Normally
+   these operations allow the 1ms target to be achieved, but some long running RROT operations can delay
+   this. Refer to the "EdgeLock Secure Enclave i.MXxx User Guide" for information on these operations and
+   their latency impact.  
+-  **Number of Outstanding Agent Requests** - This is a function of the number of agents a specific
+   SM configuration is using and their MU interrupt priority (see the
+   [priority parameter in mailbox configuration](@ref MB_MU_CONFIG)). By default, their priority is all
+   at the same non-preemptive IRQ_PRIO_NOPREEMPT_NORMAL level and so round-robin. This means a call to
+   change the performance level could involve the delay to process a message for each agent (one for all
+   other agents plus the one for the calling agent asking for the performance change).
+-  **Latency of Outstanding SM Periodic Servicing** - The SM could also be handling a hardware interrupt
+   such as the timer tick. This can be treated as one additional outstanding request. Pririty for these
+   interrupts is usually configured in the board port BOARD_InitTimers() function.
+
+The default value for DEV_SM_PERF_LATENCY_USEC is 5000us. This accounts for an in-progress timer tick (1ms),
+pending call from a Cortex-M (1ms), pending call from the AP-S (1ms), and the performance request from the
+AP-NS (1ms). A guard band of 1ms is added to be conservative.
+
+Note this latency could impact other functions of an agent such as CPU idle management. This tuning usually
+must be done in the configuration of the agent. (e.g. DTB files for Linux) as they are not implemented using
+the performance protocol. There are also complexities as some longer running requests may not occur
+simultaneously due to other system limitations and just multiplying them might be overly conservative.
+Measurement may be the only way to find a reasonable value.
 
 Porting the Client API  {#PORT_CLIENT}
 ======================
